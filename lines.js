@@ -1,0 +1,78 @@
+// 게임에서 말하는 모든 대사. 키 이름이 voice*.json의 k와 같고, d는 그 대사의 MP3(base64)입니다.
+// en_ 으로 시작하면 영어(voice-en.json), add/sub+숫자는 식(voice-eq.json), 나머지는 voice.json.
+const LINES={};
+const SUMS={add:[],sub:[]}; // 단계별로 낼 수 있는 문제 [단계, a, b]
+for(let a=1;a<21;a++)for(let b=1;b<10;b++){
+  const t=a+b;
+  if(t<6)SUMS.add.push([0,a,b]);else if(a>=b&&t<11&&b<6)SUMS.add.push([1,a,b]);else if(a>=b&&t>10&&t<21)SUMS.add.push([2,a,b]);
+  if(a>b){if(a<6)SUMS.sub.push([0,a,b]);else if(a<11){if(b<6)SUMS.sub.push([1,a,b])}else SUMS.sub.push([2,a,b])}
+}
+// 파닉스 그림 단어와 세 글자 단어
+const WORDS=['bear','bus','ball','bed','cat','cup','carrot','dog','duck','fish','fan','gift','hat','house','leaf','lemon','moon','milk','net','nose','pig','penguin','pen','rabbit','ring','sun','sock','tent','van','web','zip'];
+const CVC=['cat','pig','sun','hat','bus','cup','bed','dog','box','pen','bag','fan','net','van'];
+// 그림 이름 (영어 놀이)
+const NAMES={car:'car',truck:'truck',train:'train',airplane:'airplane',boat:'boat',rocket:'rocket',firetruck:'fire truck',bike:'bike',trex:'T-Rex',triceratops:'triceratops',stegosaurus:'stegosaurus',lion:'lion',elephant:'elephant',frog:'frog',turtle:'turtle',apple:'apple',banana:'banana',strawberry:'strawberry',egg:'egg',cake:'cake',icecream:'ice cream',bread:'bread',pizza:'pizza',cheese:'cheese',crown:'crown',sunglasses:'sunglasses',scarf:'scarf',ribbon:'bow tie',boots:'boots',shoes:'shoes',balloon:'balloon',flower:'flower'};
+const DOES={jump:'Jump! Jump!',dance:"Let's dance!",spin:'Turn around!',wave:'Wave your hand!',clap:'Clap your hands!',sleep:'Go to sleep!',cheer:'Hands up!'};
+const COLORS=['red','blue','yellow','green','orange','purple','pink'];
+const WANTS={apple:'an apple',banana:'a banana',carrot:'a carrot',strawberry:'a strawberry',egg:'an egg',milk:'some milk',cake:'some cake',icecream:'some ice cream',bread:'some bread',pizza:'some pizza',cheese:'some cheese'};
+const POPS=['car','truck','train','airplane','rocket','firetruck','bus','trex','triceratops','lion','frog','turtle','banana','pizza'];
+const WEARS={hat:'Put on the hat!',crown:'Put on the crown!',sunglasses:'Put on the sunglasses!',scarf:'Put on the scarf!',ribbon:'Put on the bow tie!',boots:'Put on the boots!',shoes:'Put on the shoes!',balloon:'Hold the balloon!',flower:'Hold the flower!'};
+{
+const L=LINES,N=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],F=['','한','두','세','네',...N.slice(5)];
+const num=n=>n==20?'스물':(n>9?'열':'')+N[n%10],few=n=>n==20?'스무':(n>9?'열':'')+F[n%10],J=n=>'은는은은은은은은은은'[n%10];
+for(let n=1;n<21;n++){L['n'+n]=num(n)+'!';L['all'+n]=`모두 ${few(n)} 마리야!`}
+const A={bear:'곰이',rabbit:'토끼가',cat:'고양이가',chick:'병아리가',pig:'돼지가',penguin:'펭귄이'};
+for(const k in A){L['many_'+k]=`${A[k]} 모두 몇 마리일까? 하나씩 눌러서 세어 봐!`;L['more_'+k]=`${A[k]} 더 많아!`;L['less_'+k]=`${A[k]} 더 적어!`;L['nm_'+k]=A[k].slice(0,-1)+'!'}
+L.more_bear='곰 친구가 더 많아!';L.less_bear='곰 친구가 더 적어!';
+['동그라미를','세모를','네모를','별을','하트를'].forEach((s,i)=>{L['find'+i]=`친구가 ${s} 찾고 있어. ${s} 눌러 줘!`;L['found'+i]=`${s} 찾았다!`;L['sh'+i]=s.slice(0,-1)+'!'});
+Object.assign(L,{hello:'안녕! 우리 같이 놀자. 어떤 놀이를 할까?',counted:'다 세었다! 이제 숫자를 골라 봐.',recount:'괜찮아! 하나씩 다시 세어 볼까?',together:'우리 같이 세어 보자!',glow:'반짝이는 걸 눌러 봐!',
+qmore:'누가 더 많을까? 더 많은 쪽을 눌러 봐!',qless:'누가 더 적을까? 더 적은 쪽을 눌러 봐!',again:'괜찮아! 다시 한번 잘 봐.',
+trainA:'동물 기차가 왔어! 물음표 자리에는 누가 탈까?',trainS:'모양 기차가 왔어! 물음표 자리에는 어떤 모양이 올까?',
+yes0:'딩동댕! 맞았어!',yes1:'우와, 정말 잘했어!',yes2:'최고야! 참 잘했어!',yes3:'맞았어! 정말 대단한데?',
+qall:'모두 몇 마리일까?',qleft:'몇 마리 남았을까?',qallg:'이제 모두 몇 개일까?',qleftg:'이제 몇 개 남았을까?',qhide:'몇 마리가 숨었을까?',yum:'냠냠! 맛있다!',
+up1:'우와, 이제 열까지 더 큰 수에 도전해 보자!',up2:'정말 대단해! 이제 스물까지 도전해 보자!',
+e1:'이 소리로 시작하는 그림은 무엇일까?',e2:'잘 듣고 글자를 찾아봐!',e3:'작은 글자 짝은 어디 있을까?',e4:'글자를 차례대로 눌러서 단어를 만들어 보자!',e5:'괜찮아! 다시 한번 잘 들어 봐.'});
+for(let n=1;n<21;n++){
+ L['bus'+n]=`버스에 친구가 ${few(n)} 마리 타고 있어.`;L['apple'+n]=`접시에 사과가 ${few(n)} 개 있어.`;L['carrot'+n]=`접시에 당근이 ${few(n)} 개 있어.`;L['berry'+n]=`접시에 딸기가 ${few(n)} 개 있어.`;
+ if(n>1){L['play'+n]=`친구 ${few(n)} 마리가 숨바꼭질을 해. 꼭꼭 숨어라!`;L['bal'+n]=`풍선이 ${few(n)} 개 있어.`}
+ if(n<20)L['see'+n]=`지금은 ${few(n)} 마리만 보여.`;
+ if(n<10){L['on'+n]=`${few(n)} 마리가 더 탔어!`;L['off'+n]=`${few(n)} 마리가 내렸어!`;L['give'+n]=`바구니에서 ${few(n)} 개를 더 줘 볼까?`;L['feed'+n]=`친구한테 ${few(n)} 개를 먹여 줘!`;L['here'+n]=`찾았다! ${few(n)} 마리가 숨어 있었어!`;L['pop'+n]=`${few(n)} 개를 눌러서 터뜨려 봐!`}
+}
+SUMS.add.forEach(([,a,b])=>L[`add${a}${b}`]=`${num(a)} 더하기 ${num(b)}${J(b)}, ${num(a+b)}!`);
+SUMS.sub.forEach(([l,a,b])=>L[`sub${a}${b}`]=`${num(a)} 빼기 ${num(b)}${J(b)}, ${num(a-b)}!`);
+// 숨바꼭질은 전체에서 '보이는 수'를 빼므로 그 식도 필요합니다
+SUMS.sub.forEach(([l,a,b])=>L[`sub${a}-${a-b}`]=`${num(a)} 빼기 ${num(a-b)}${J(a-b)}, ${num(b)}!`);
+// 마무리 인사: 공통 10가지 + 놀이마다 하나 (g번호)
+['와, 끝까지 해냈구나! 동물 친구들이 신나서 춤을 추네!','다섯 문제를 모두 풀었어! 정말 멋지다!','별을 다섯 개나 모았네! 반짝반짝 빛난다!','포기하지 않고 끝까지 했구나! 정말 자랑스러워!','우와, 오늘도 생각 주머니가 쑥쑥 자랐어!','친구들이 박수를 치고 있어! 짝짝짝!','너랑 같이 놀아서 정말 즐거웠어! 또 놀자!','어려운 문제도 잘 풀었네! 정말 최고야!','만세! 모두 다 해냈다! 우리 같이 춤추자!','열심히 하는 모습이 정말 멋있어! 하이파이브!'].forEach((t,i)=>L['end'+i]=t);
+['버스가 잘 도착했어! 태워 줘서 고마워!','냠냠, 배가 부르다! 맛있는 간식 고마워!','숨은 친구를 다 찾았네! 숨바꼭질 대장이야!','펑펑! 풍선 놀이 정말 재미있었어!','하나도 빼놓지 않고 잘 세었어! 숫자 박사님이네!','많은 것도 적은 것도 척척 알아내는구나!','모양도 규칙도 모두 찾았어! 눈이 정말 밝구나!','첫소리를 모두 찾았어! 귀가 정말 밝구나!','알파벳 친구들을 다 찾았네! 정말 대단해!','큰 글자와 작은 글자가 모두 만났어! 고마워!','영어 단어를 다섯 개나 만들었어! 정말 놀라워!'].forEach((t,i)=>L['endg'+i]=t);
+['정답이야! 아주 잘했어!','그렇지! 바로 그거야!','역시! 잘할 줄 알았어!','와, 똑똑한데?','참 잘했어요! 짝짝짝!','좋았어! 계속 가 보자!'].forEach((t,i)=>L['yes'+(i+4)]=t);
+['Hooray! You finished!','You are a superstar!','Amazing work! High five!','That was fun! Let us play again!','You are so smart! Well done!'].forEach((t,i)=>L['en_end'+i]=t);
+Object.assign(L,{i11:'잘 듣고, 어떤 동작인지 찾아서 눌러 봐!',i12:'색깔을 잘 듣고 풍선을 터뜨려 봐!',i13:'누가 나오는지 잘 보고 얼른 눌러 봐!',i14:'무엇을 먹고 싶은지 잘 듣고 먹여 줘!',i15:'똑같은 그림을 두 장씩 찾아봐!',i16:'잘 듣고 친구를 멋지게 꾸며 줘!',i17:'그림을 마음대로 눌러 봐! 영어 이름을 들려줄게.',
+endg11:'친구가 네 말을 정말 잘 듣네! 신난다!',endg12:'펑펑펑! 색깔 박사님이 되었네!',endg13:'우와, 정말 빠르다! 하나도 안 놓쳤어!',endg14:'아, 배부르다! 맛있게 먹었어!',endg15:'짝꿍 그림을 모두 찾았어! 기억력이 최고야!',endg16:'우와, 정말 멋쟁이가 되었네!',
+en_no:'No, thank you!',en_yum:'Yummy! Thank you!',en_look:'Wow! You look great!'});
+// 하루 놀이 제한
+Object.assign(L,{half:'벌써 반이나 놀았네! 조금만 더 놀아 보자.',lim3:'이제 세 번만 더 하자!',lim2:'이제 두 번 남았어!',lim1:'이게 마지막이야! 끝까지 힘내 보자.',soon:'이제 곧 끝날 시간이야. 조금만 더 놀자!',
+bye0:'아쉽지만, 내일 또 하자! 안녕!',bye1:'오늘 정말 재미있었어! 내일 또 만나자!',bye2:'오늘은 여기까지! 푹 쉬고 내일 또 놀자!',bye3:'벌써 헤어질 시간이네. 내일 또 기다릴게!',bye4:'같이 놀아 줘서 고마워! 내일 또 만나, 안녕!'});
+// 엘리베이터: 한국어와 영어
+const SN=n=>n==20?'이십':(n>9?'십':'')+['','일','이','삼','사','오','육','칠','팔','구'][n%10],EN=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],cap=t=>t[0].toUpperCase()+t.slice(1);
+Object.assign(L,{i18:'엘리베이터 놀이야! 잘 듣고 버튼을 눌러 봐!',en_i18:"Let's ride the elevator!",endg18:'딩동! 엘리베이터 기사님, 태워 줘서 고마워!',en_end18:'Ding dong! Thank you for the ride!',en_howmany:'How many friends are in the elevator now?',en_together:"Let's count together!",en_again:'Try again!',en_glow:'Press the shiny one!'});
+for(let n=1;n<21;n++){const fr=n>1?' friends are':' friend is';
+ L['f_'+n]=`${SN(n)} 층!`;L['go_'+n]=`${SN(n)} 층에 가고 싶어! ${SN(n)} 층을 눌러 줘!`;L['now_'+n]=`지금은 ${SN(n)} 층이야.`;L['in_'+n]=`엘리베이터에 친구가 ${few(n)} 마리 타고 있어.`;
+ L['en_num_'+n]=cap(EN[n])+'!';L['en_go_'+n]=`Floor ${EN[n]}, please!`;L['en_now_'+n]=`We are on floor ${EN[n]}.`;L['en_in_'+n]=`${cap(EN[n])}${fr} in the elevator.`;
+ if(n<6){L['up_'+n]=`여기서 ${few(n)} 층 더 올라가 줘! 몇 층을 누를까?`;L['dn_'+n]=`여기서 ${few(n)} 층 내려가 줘! 몇 층을 누를까?`;const f=n>1?'floors':'floor';L['en_up_'+n]=`Go up ${EN[n]} ${f}!`;L['en_dn_'+n]=`Go down ${EN[n]} ${f}!`}
+ if(n<10){L['en_on_n'+n]=`${cap(EN[n])} more get${n>1?'':'s'} on!`;L['en_off_n'+n]=`${cap(EN[n])} get${n>1?'':'s'} off!`}}
+for(const k in NAMES)L['en_w_'+k]=NAMES[k][0].toUpperCase()+NAMES[k].slice(1)+'!';
+for(const k in DOES)L['en_do_'+k]=DOES[k];
+COLORS.forEach(c=>{L['en_c_'+c]=c[0].toUpperCase()+c.slice(1)+'!';L['en_pop_'+c]=`Pop the ${c} balloon!`});
+for(const k in WANTS)L['en_want_'+k]=`I want ${WANTS[k]}!`;
+POPS.forEach(k=>L['en_at_'+k]=`Where is the ${NAMES[k]||k}?`);
+for(const k in WEARS)L['en_on_'+k]=WEARS[k];
+// 영어
+for(const c of 'abcdefghijklmnopqrstuvwxyz'){const C=c.toUpperCase();L['en_nm_'+c]=`${C}!`;L['en_find_'+c]=`Where is the letter ${C}?`;L['en_big_'+c]=`Big ${C}, little ${C}!`}
+// 첫소리: 글자 이름 + 실제 단어에서 잘라 낸 첫소리 두 번 + 예시 단어
+const S={b:'bug',c:'cow',d:'dust',f:'farm',g:'gum',h:'hug',l:'luck',m:'mud',n:'nut',p:'pan',r:'run',s:'sunny',t:'tub',v:'very',w:'wig',z:'zoo'};
+for(const c in S)L['en_bs_'+c]=`${c.toUpperCase()}! ${c}, ${c}, ${S[c]}!`;
+for(const w of new Set([...WORDS,...CVC])){L['en_w_'+w]=w[0].toUpperCase()+w.slice(1)+'!';if(WORDS.includes(w))L['en_is_'+w]=`${w[0].toUpperCase()} is for ${w}!`}
+CVC.forEach(w=>L['en_sp_'+w]=`${[...w.toUpperCase()].join(', ')}. ${w[0].toUpperCase()+w.slice(1)}!`);
+Object.assign(L,{en_yes0:'Great job!',en_yes1:'Excellent!',en_yes2:'Wow! You did it!',en_yes3:'Very good!',en_yes4:'Yes! That is right!',en_yes5:'Awesome!',en_yes6:'Well done!',en_yes7:'Perfect!'});
+}
