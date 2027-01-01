@@ -1,4 +1,4 @@
-# 동물 친구 놀이터
+# 동물 친구 놀이터 (목소리 elevenlabs.io)
 
 만 4세 아이를 위한 숫자·영어·파닉스 놀이입니다. 설치 없이 웹 브라우저에서 열립니다.
 
@@ -34,7 +34,8 @@
 
 ## 출처
 
-- 목소리: AI 음성 모델 Supertone Supertonic 3 (OpenRAIL-M) https://huggingface.co/Supertone/supertonic-3
+- 한국어 목소리: ElevenLabs https://elevenlabs.io (아직 바꾸지 않은 일부 대사는 아래 모델)
+- 영어와 일부 한국어 목소리: AI 음성 모델 Supertone Supertonic 3 (OpenRAIL-M) https://huggingface.co/Supertone/supertonic-3
 - 글꼴: Jua https://fonts.google.com/specimen/Jua , Andika https://fonts.google.com/specimen/Andika
 - 동물 그림과 문제는 이 게임을 위해 새로 만들었습니다.
 - 꼴레리나 티쳐 그림은 저장소 주인이 만들어 넣은 것입니다.
