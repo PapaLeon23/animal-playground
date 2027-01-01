@@ -78,7 +78,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:900px){#top{flex-wrap:wrap}#top h1{flex:1 0 55%;font-size:25px}#top .rnd{width:46px;height:46px}#gear,#full{order:1}#tabs{order:2;flex:1 0 100%}#tabs button{white-space:nowrap}@media(max-width:520px){#tabs button{font-size:16px}}#tabs button{flex:1;padding:7px}}
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
-<main id="cover"><h1>동물 친구 놀이터</h1><button id="ct" aria-label="꼴레리나 티쳐"></button><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><small id="vo">목소리: elevenlabs.io</small></main>
+<main id="cover"><h1>동물 친구 놀이터</h1><button id="ct" aria-label="꼴레리나 티쳐"></button><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><small id="vo">목소리: elevenlabs.io (1월 1일판)</small></main>
 <main id="home" hidden><div id="top"><button id="tc1" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="tb" hidden></p><h1>동물 친구 놀이터</h1><div id="tabs"><button aria-pressed="true">숫자 놀이</button><button aria-pressed="false">영어 놀이</button><button aria-pressed="false">파닉스</button><button aria-pressed="false">생각 놀이</button></div><button class="rnd" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 2h3.400l.6 2.700 1.900.8 2.300-1.500 2.400 2.400-1.500 2.300.8 1.900 2.700.6v3.400l-2.700.6-.8 1.900 1.500 2.300-2.400 2.400-2.300-1.500-1.900.8-.6 2.700h-3.400l-.6-2.700-1.900-.8-2.300 1.500-2.400-2.400 1.500-2.300-.8-1.900L1 13.700v-3.400l2.700-.6.8-1.900L3 5.500l2.400-2.400 2.300 1.500 1.900-.8z" fill="#3a2348" transform="translate(0 .2)"/><circle cx="12" cy="12.200" r="3.600" fill="#fff"/></svg></button><button class="rnd" id="full" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fic" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="doors"></div><p id="note" aria-live="polite">보호자님, 소리를 켜 주세요. 목소리는 AI 음성(elevenlabs.io, Supertonic 3)이에요.</p></main>
 
 <style>
@@ -404,7 +404,8 @@ let ac,T=0,cur;const raw={},buf={};
 const ctx=()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
 // 대사 묶음: 기본, 식, 영어
 const pack={},file=k=>k.startsWith('en_')?'voice-en':/^(add|sub)\d/.test(k)?'voice-eq':/^(f|go|now|in|up|dn)_/.test(k)?'voice-lift':'voice';
-const load=f=>pack[f]??=fetch('voice/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>raw[x.k]=x.d)}).catch(e=>{delete pack[f];throw e});
+const VV='c1bdf3fc';/* 음성을 바꿀 때마다 바뀌는 번호: 예전 파일이 기기에 남아 있어도 새로 받는다 */
+const load=f=>pack[f]??=fetch('voice/'+f+'.json?v='+VV,{cache:'no-cache'}).then(r=>r.ok?r:fetch('voice/'+f+'.json',{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>raw[x.k]=x.d)}).catch(e=>{delete pack[f];throw e});
 const get=async k=>{await load(file(k));return Uint8Array.from(atob(raw[k]),c=>c.charCodeAt(0)).buffer};
 // 높낮이는 그대로 두고 빠르기만 바꾸기 (WSOLA)
 function pace(b,r){
