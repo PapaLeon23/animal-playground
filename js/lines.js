@@ -7,6 +7,8 @@ for(let a=1;a<21;a++)for(let b=1;b<10;b++){
   if(t<6)SUMS.add.push([0,a,b]);else if(a>=b&&t<11&&b<6)SUMS.add.push([1,a,b]);else if(a>=b&&t>10&&t<21)SUMS.add.push([2,a,b]);
   if(a>b){if(a<6)SUMS.sub.push([0,a,b]);else if(a<11){if(b<6)SUMS.sub.push([1,a,b])}else SUMS.sub.push([2,a,b])}
 }
+// 층마다 다른 가게: [한국어 이름, 영어 이름, 한국어 세기, 영어 세기]
+const SHOPS=[['선물 가게','the gift shop','선물이 모두 몇 개일까?','How many gifts?'],['과일 가게','the fruit shop','사과가 모두 몇 개일까?','How many apples?'],['빵집','the bakery','빵이 모두 몇 개일까?','How many loaves of bread?'],['장난감 가게','the toy shop','공이 모두 몇 개일까?','How many balls?'],['공룡 전시관','the dinosaur hall','공룡이 모두 몇 마리일까?','How many dinosaurs?'],['모자 가게','the hat shop','모자가 모두 몇 개일까?','How many hats?'],['아이스크림 가게','the ice cream shop','아이스크림이 모두 몇 개일까?','How many ice creams?'],['수족관','the aquarium','물고기가 모두 몇 마리일까?','How many fish?'],['풍선 가게','the balloon shop','풍선이 모두 몇 개일까?','How many balloons?'],['별나라 전망대','the star deck','별이 모두 몇 개일까?','How many stars?']];
 // 파닉스 그림 단어와 세 글자 단어
 const WORDS=['bear','bus','ball','bed','cat','cup','carrot','dog','duck','fish','fan','gift','hat','house','leaf','lemon','moon','milk','net','nose','pig','penguin','pen','rabbit','ring','sun','sock','tent','van','web','zip'];
 const CVC=['cat','pig','sun','hat','bus','cup','bed','dog','box','pen','bag','fan','net','van'];
@@ -37,10 +39,12 @@ for(let n=1;n<21;n++){
  if(n<20)L['see'+n]=`지금은 ${few(n)} 마리만 보여.`;
  if(n<10){L['on'+n]=`${few(n)} 마리가 더 탔어!`;L['off'+n]=`${few(n)} 마리가 내렸어!`;L['give'+n]=`바구니에서 ${few(n)} 개를 더 줘 볼까?`;L['feed'+n]=`친구한테 ${few(n)} 개를 먹여 줘!`;L['here'+n]=`찾았다! ${few(n)} 마리가 숨어 있었어!`;L['pop'+n]=`${few(n)} 개를 눌러서 터뜨려 봐!`}
 }
-SUMS.add.forEach(([,a,b])=>L[`add${a}${b}`]=`${num(a)} 더하기 ${num(b)}${J(b)}, ${num(a+b)}!`);
-SUMS.sub.forEach(([l,a,b])=>L[`sub${a}${b}`]=`${num(a)} 빼기 ${num(b)}${J(b)}, ${num(a-b)}!`);
+// 식은 일, 이, 삼으로 읽는다. 사 빼기 이는, 이!
+const SN=n=>n==20?'이십':(n>9?'십':'')+['','일','이','삼','사','오','육','칠','팔','구'][n%10];const JS=n=>SN(n)+('2459'.includes(n%10)&&n%10?'는':'은');
+SUMS.add.forEach(([,a,b])=>L[`add${a}${b}`]=`${SN(a)} 더하기 ${JS(b)}, ${SN(a+b)}!`);
+SUMS.sub.forEach(([l,a,b])=>L[`sub${a}${b}`]=`${SN(a)} 빼기 ${JS(b)}, ${SN(a-b)}!`);
 // 숨바꼭질은 전체에서 '보이는 수'를 빼므로 그 식도 필요합니다
-SUMS.sub.forEach(([l,a,b])=>L[`sub${a}-${a-b}`]=`${num(a)} 빼기 ${num(a-b)}${J(a-b)}, ${num(b)}!`);
+SUMS.sub.forEach(([l,a,b])=>L[`sub${a}-${a-b}`]=`${SN(a)} 빼기 ${JS(a-b)}, ${SN(b)}!`);
 // 마무리 인사: 공통 10가지 + 놀이마다 하나 (g번호)
 ['와, 끝까지 해냈구나! 동물 친구들이 신나서 춤을 추네!','다섯 문제를 모두 풀었어! 정말 멋지다!','별을 다섯 개나 모았네! 반짝반짝 빛난다!','포기하지 않고 끝까지 했구나! 정말 자랑스러워!','우와, 오늘도 생각 주머니가 쑥쑥 자랐어!','친구들이 박수를 치고 있어! 짝짝짝!','너랑 같이 놀아서 정말 즐거웠어! 또 놀자!','어려운 문제도 잘 풀었네! 정말 최고야!','만세! 모두 다 해냈다! 우리 같이 춤추자!','열심히 하는 모습이 정말 멋있어! 하이파이브!'].forEach((t,i)=>L['end'+i]=t);
 ['버스가 잘 도착했어! 태워 줘서 고마워!','냠냠, 배가 부르다! 맛있는 간식 고마워!','숨은 친구를 다 찾았네! 숨바꼭질 대장이야!','펑펑! 풍선 놀이 정말 재미있었어!','하나도 빼놓지 않고 잘 세었어! 숫자 박사님이네!','많은 것도 적은 것도 척척 알아내는구나!','모양도 규칙도 모두 찾았어! 눈이 정말 밝구나!','첫소리를 모두 찾았어! 귀가 정말 밝구나!','알파벳 친구들을 다 찾았네! 정말 대단해!','큰 글자와 작은 글자가 모두 만났어! 고마워!','영어 단어를 다섯 개나 만들었어! 정말 놀라워!'].forEach((t,i)=>L['endg'+i]=t);
@@ -72,13 +76,18 @@ end:['꼴레리나 티쳐랑 끝까지 해냈구나! 정말 자랑스러워!','�
 bye:['꼴레리나 티쳐는 여기서 기다릴게! 내일 또 만나, 안녕!','오늘도 꼴레리나 티쳐랑 놀아 줘서 고마워! 내일 또 하자!']};
 for(const g in TC)TC[g].forEach((t,i)=>L['t_'+g+i]=t);
 // 엘리베이터: 한국어와 영어
-const SN=n=>n==20?'이십':(n>9?'십':'')+['','일','이','삼','사','오','육','칠','팔','구'][n%10],EN=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],cap=t=>t[0].toUpperCase()+t.slice(1);
-Object.assign(L,{i18:'엘리베이터 놀이야! 잘 듣고 버튼을 눌러 봐!',en_i18:"Let's ride the elevator!",endg18:'딩동! 엘리베이터 기사님, 태워 줘서 고마워!',en_end18:'Ding dong! Thank you for the ride!',en_howmany:'How many friends are in the elevator now?',en_together:"Let's count together!",en_again:'Try again!',en_glow:'Press the shiny one!'});
-for(let n=1;n<21;n++){const fr=n>1?' friends are':' friend is';
- L['f_'+n]=`${SN(n)} 층!`;L['go_'+n]=`${SN(n)} 층에 가고 싶어! ${SN(n)} 층을 눌러 줘!`;L['now_'+n]=`지금은 ${SN(n)} 층이야.`;L['in_'+n]=`엘리베이터에 친구가 ${few(n)} 마리 타고 있어.`;
- L['en_num_'+n]=cap(EN[n])+'!';L['en_go_'+n]=`Floor ${EN[n]}, please!`;L['en_now_'+n]=`We are on floor ${EN[n]}.`;L['en_in_'+n]=`${cap(EN[n])}${fr} in the elevator.`;
- if(n<6){L['up_'+n]=`여기서 ${few(n)} 층 더 올라가 줘! 몇 층을 누를까?`;L['dn_'+n]=`여기서 ${few(n)} 층 내려가 줘! 몇 층을 누를까?`;const f=n>1?'floors':'floor';L['en_up_'+n]=`Go up ${EN[n]} ${f}!`;L['en_dn_'+n]=`Go down ${EN[n]} ${f}!`}
- if(n<10){L['en_on_n'+n]=`${cap(EN[n])} more get${n>1?'':'s'} on!`;L['en_off_n'+n]=`${cap(EN[n])} get${n>1?'':'s'} off!`}}
+const EN=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],cap=t=>t[0].toUpperCase()+t.slice(1);
+Object.assign(L,{i18:'엘리베이터 미션 놀이야! 층마다 숨어 있는 퀴즈를 풀어 보자!',en_i18:"Let's ride the elevator! Solve a quiz on every floor!",endg18:'딩동! 층마다 미션을 모두 해냈어! 정말 대단해!',en_end18:'Ding dong! You solved every quiz!',en_howmany:'How many friends are in the elevator now?',en_together:"Let's count together!",en_again:'Try again!',en_glow:'Press the shiny one!',
+m_cmp:'어느 쪽이 더 많을까? 더 많은 쪽을 눌러 봐!',en_m_cmp:'Which side has more?',m_cmpl:'어느 쪽이 더 적을까? 더 적은 쪽을 눌러 봐!',en_m_cmpl:'Which side has fewer?',
+m_gap:'숫자가 하나 빠졌어! 물음표에는 어떤 숫자가 들어갈까?',en_m_gap:'One number is missing! What is it?',m_big:'가장 큰 숫자를 찾아서 눌러 봐!',en_m_big:'Find the biggest number!',
+m_chk:'다 담았으면 초록 단추를 눌러 줘!',en_m_chk:'All done? Press the green button!'});
+for(let n=1;n<11;n++){const s=SHOPS[n-1],o=n>1;
+ L['f_'+n]=`${SN(n)} 층!`;L['go_'+n]=`다음 미션은 ${SN(n)} 층이야! ${SN(n)} 층을 눌러 봐!`;L['m_a'+n]=`정답은 ${SN(n)}${'2459'.includes(n)?'였':'이었'}지? 정답이랑 똑같은 층으로 가 보자!`;
+ L['m_s'+n]=`딩동! ${SN(n)} 층, ${s[0]}에 도착!`;L['m_c'+n]=s[2];if(o)L['m_o'+n]=`${few(n)} 개 주세요! 바구니에 담아 줘!`;
+ L['en_num_'+n]=cap(EN[n])+'!';L['en_go_'+n]=`Next, go to floor ${EN[n]}!`;L['en_m_a'+n]=`The answer was ${EN[n]}! Go to that floor!`;
+ L['en_m_s'+n]=`Ding dong! Floor ${EN[n]}, ${s[1]}!`;L['en_m_c'+n]=s[3];if(o)L['en_m_o'+n]=`${cap(EN[n])}, please! Put them in the basket!`;
+ if(n<6){L['m_p'+n]=`${few(n)} 개를 더 놓았어! 이제 모두 몇 개일까?`;L['m_t'+n]=`${few(n)} 개가 팔렸어! 이제 몇 개 남았을까?`;L['en_m_p'+n]=`${cap(EN[n])} more! How many now?`;L['en_m_t'+n]=`${cap(EN[n])} sold! How many are left?`}
+ if(n<10){L['en_on_n'+n]=`${cap(EN[n])} more get${o?'':'s'} on!`;L['en_off_n'+n]=`${cap(EN[n])} get${o?'':'s'} off!`}}
 for(const k in NAMES)L['en_w_'+k]=NAMES[k][0].toUpperCase()+NAMES[k].slice(1)+'!';
 for(const k in DOES)L['en_do_'+k]=DOES[k];
 COLORS.forEach(c=>{L['en_c_'+c]=c[0].toUpperCase()+c.slice(1)+'!';L['en_pop_'+c]=`Pop the ${c} balloon!`});
