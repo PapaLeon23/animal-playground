@@ -22,7 +22,7 @@
 ## 바꾸지 않는 것
 
 - 그림 작업에서는 `characters/` 안의 `sheets/`, `game/`, `manifest.json`만 바꿉니다. `manifest.json`은 도구가 쓰므로 손으로 고치지 않습니다.
-- `index.html`, `js/`, `voice/`, `reference.png`, `prompt.md`, `tools/`는 사용자가 따로 부탁할 때만 바꿉니다.
+- `index.html`, `js/`, `voice/`, `characters/teacher/`, `reference.png`, `prompt.md`, `tools/`는 사용자가 따로 부탁할 때만 바꿉니다.
 - 사용자가 말한 캐릭터와 번호만 만듭니다.
 
 ## 올릴 때

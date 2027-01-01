@@ -62,6 +62,9 @@ for(const k in A){L['heavier_'+k]=`${A[k]} 더 무거워!`;L['heavy_'+k]=`${A[k]
 const WHY={food:'모두 먹는 거야!',ride:'모두 타는 거야!',animal:'모두 동물이야!',wear:'모두 몸에 입는 거야!',red:'모두 빨간색이야!',wheel:'모두 바퀴가 있어!'};for(const k in WHY)L['rs_'+k]=WHY[k];
 const CL={hat:['모자를 썼어!','모자는 안 썼어!'],crown:['왕관을 썼어!','왕관은 안 썼어!'],sunglasses:['안경을 썼어!','안경은 안 썼어!'],scarf:['목도리를 했어!','목도리는 안 했어!'],ribbon:['나비넥타이를 했어!','나비넥타이는 안 했어!'],boots:['장화를 신었어!','장화는 안 신었어!'],balloon:['풍선을 들었어!','풍선은 안 들었어!'],flower:['꽃을 들었어!','꽃은 안 들었어!']};
 for(const k in CL){L['has_'+k]=CL[k][0];L['no_'+k]=CL[k][1]}
+// 꼴레리나 티쳐: 소개와 눌렀을 때 하는 말
+L.t_intro='안녕! 나는 꼴레리나 티쳐야! 동물 친구들이랑 재미있는 퀴즈 놀이를 할 거야. 같이 놀자!';
+['히히, 간지러워!','내 별 요술봉 예쁘지? 반짝반짝!','오늘은 어떤 놀이를 해 볼까? 마음에 드는 걸 눌러 봐!','틀려도 괜찮아. 다시 하면 되지!','나는 퀴즈를 정말 좋아해! 너도 좋아하지?','오늘 기분이 어때? 나는 너를 만나서 최고야!','동물 친구들 중에 누가 제일 좋아? 나는 모두 다 좋아!','수리수리, 재미있는 퀴즈야 나와라! 얍!','천천히 생각해도 돼. 내가 기다려 줄게!','우와, 또 만났네! 정말 반가워!'].forEach((t,i)=>L['t_tap'+i]=t);
 // 엘리베이터: 한국어와 영어
 const SN=n=>n==20?'이십':(n>9?'십':'')+['','일','이','삼','사','오','육','칠','팔','구'][n%10],EN=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'],cap=t=>t[0].toUpperCase()+t.slice(1);
 Object.assign(L,{i18:'엘리베이터 놀이야! 잘 듣고 버튼을 눌러 봐!',en_i18:"Let's ride the elevator!",endg18:'딩동! 엘리베이터 기사님, 태워 줘서 고마워!',en_end18:'Ding dong! Thank you for the ride!',en_howmany:'How many friends are in the elevator now?',en_together:"Let's count together!",en_again:'Try again!',en_glow:'Press the shiny one!'});

@@ -27,6 +27,7 @@
 | `js/lines.js` | 모든 대사의 글 |
 | `voice/` | 대사 녹음 (MP3를 base64로 담은 것) |
 | `characters/` | 캐릭터 그림과 그림 요청문 |
+| `characters/teacher/` | 진행자 꼴레리나 티쳐 |
 | `tools/` | 캐릭터 그림을 검사하고 게임용으로 바꾸는 도구 |
 | `icons/` | 앱 아이콘 |
 | `AGENTS.md` | Codex 같은 AI 작업 도구에게 주는 안내 |
@@ -36,3 +37,4 @@
 - 목소리: AI 음성 모델 Supertone Supertonic 3 (OpenRAIL-M) https://huggingface.co/Supertone/supertonic-3
 - 글꼴: Jua https://fonts.google.com/specimen/Jua , Andika https://fonts.google.com/specimen/Andika
 - 동물 그림과 문제는 이 게임을 위해 새로 만들었습니다.
+- 꼴레리나 티쳐 그림은 저장소 주인이 만들어 넣은 것입니다.
