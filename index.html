@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
 <main id="lock" hidden><form id="lkf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#3a2348" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#ffc928" stroke="#3a2348" stroke-width="6"/><circle cx="50" cy="64" r="7" fill="#3a2348"/><path d="M50 66v13" stroke="#3a2348" stroke-width="7" stroke-linecap="round"/></svg><div id="lkb"></div><p id="lkm" aria-live="polite"></p></form></main>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 13판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 14판)</small></main>
 <main id="map" hidden><div id="mtop"><button id="mtc" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="mtx" aria-live="polite"></p><div id="mst" role="img"></div><button class="rnd" id="mgear" aria-label="설정"></button></div><div id="mpl"></div><div id="mbt"><div id="mkd" aria-hidden="true"></div><button id="story">이야기 보기</button></div><button id="nopk" hidden>보호자님, 아이들 그림이 아직 없어요. 눌러서 꾸러미 파일을 넣어 주세요.</button></main>
 <main id="fin" hidden><div id="fcf" aria-hidden="true"></div><h1></h1><div class="eg"><div id="fg"></div><div id="ft"></div></div><button class="big a" id="fgo">지도로 가기</button></main>
 
@@ -300,6 +300,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 #fin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;position:relative}#fin h1{background:#fff;border:5px solid var(--ink);border-radius:30px;padding:14px 26px;max-width:960px;font-size:clamp(22px,3.400vw,36px);line-height:1.35;z-index:1}#fg{display:flex;align-items:flex-end;justify-content:center;flex:1 1 0;min-width:0;height:min(44vh,400px)}#fg>div{flex:0 1 150px;min-width:0}#fg>.ck{position:relative;flex:none;height:78%;aspect-ratio:444/896}#fg>.ck.sm{height:60%}#ft{flex:none;height:min(50vh,440px);aspect-ratio:556/932}
 #fcf{position:absolute;inset:0;overflow:hidden;pointer-events:none}#fcf svg{position:absolute;top:-50px;width:34px;animation:fal 4s infinite linear}@keyframes fal{to{transform:translateY(115vh) rotate(300deg)}}
 @media(orientation:portrait){#fg{flex:none;width:100%;height:min(26vh,300px)}#ft{height:min(34vh,420px)}}
+.mno{margin:0;align-self:center;background:#fff;border-radius:18px;padding:8px 20px;font-size:clamp(17px,2vw,22px)}
 /* 둥글게 둥글게 */
 .rg{position:absolute;inset:0}.rf,.rk{position:absolute;left:0;top:0;padding:0;background:none;transition:transform .45s,opacity .3s}.rf{aspect-ratio:1/1.18}.rf .pal{display:block}.rk{width:calc(var(--h)*.4955);height:var(--h);pointer-events:none}.spin .rf,.spin .rk{transition:none}
 .hoop{position:absolute;border:10px solid var(--coral);border-radius:50%/46%;background:#fffb;transition:opacity .3s}.hoop b{position:absolute;left:50%;top:-30px;translate:-50%;z-index:9;background:var(--ink);color:#fff;border-radius:99px;padding:2px 22px 4px;font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.15;white-space:nowrap}.hoop small{font-size:.6em}
@@ -565,7 +566,7 @@ const jwt=t=>{try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[
 const ses=j=>{const p=jwt(j.access_token);KID.au={at:j.access_token,rt:j.refresh_token,exp:p.exp||Date.now()/1000+3000,mail:p.email||''};KID.wait=0;KID.mail=p.email||KID.mail;saveK()};
 async function tok(){const a=KID.au;if(!a)throw Error('로그인이 필요해요');if(a.exp>Date.now()/1000+60)return a.at;
   ref??=api('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:a.rt}},false).then(ses).catch(e=>{if(e.s>=400&&e.s<429){KID.au=null;saveK()}throw e}).finally(()=>ref=null);await ref;return KID.au.at}
-const merge=s=>{s=s&&typeof s==='object'?s:{};KID.r=Math.max(KID.r,+s.r||0);const o={};for(const k of new Set([...Object.keys(KID.g),...Object.keys(s.g||{})])){const a=KID.g[k],b=s.g?.[k],w=!a||(b&&b.t>a.t)?b:a;if(w&&w.t>KID.r&&w.s>=0&&w.s<6)o[k]=w}KID.g=o};
+const merge=s=>{s=s&&typeof s==='object'?s:{};if(+s.r>KID.r){KID.r=+s.r;clearS()}const o={};for(const k of new Set([...Object.keys(KID.g),...Object.keys(s.g||{})])){const a=KID.g[k],b=s.g?.[k],w=!a||(b&&b.t>a.t)?b:a;if(w&&w.t>KID.r&&w.s>=0&&w.s<6)o[k]=w}KID.g=o};
 function sync(){if(!ONL||!KID.au)return Promise.resolve();if(busy){again1=true;return busy}
   return busy=(async()=>{try{
     const rows=await api('/rest/v1/children?select=id,name,stats&order=created_at&limit=20');let me=rows.find(r=>r.id===KID.id)||rows[0];
@@ -957,20 +958,29 @@ function dress(){
    아이 목소리는 speech/worker.js가 기기 안에서만 알아듣는다. 보내거나 저장하지 않는다 */
 const MIC={st:null,nd:null,cb:null,mode:null,w:null,rdy:null,p:0,id:0};
 const ear=()=>MIC.rdy??=new Promise((y,n)=>{const w=MIC.w=new Worker('speech/worker.js');w.onmessage=e=>{const m=e.data;if(m.t==='load'){MIC.p=m.p;const b=$('mp');if(b)b.textContent=`귀를 준비하는 중이에요… ${m.p}%`}else if(m.t==='ready')y();else if(m.t==='fail'&&!m.id)n(Error(m.m));else MIC.got?.(m)};w.onerror=()=>n(Error('worker'));w.postMessage({t:'init'})}).catch(e=>{MIC.rdy=null;MIC.w?.terminate();throw e});
+// 사파리는 소리 종류가 'playback'이면 허용 창도 띄우지 않고 마이크를 거절한다. 그래서 마이크를 부르기 전에 먼저 바꾼다
+const snd=t=>{try{if(navigator.audioSession)navigator.audioSession.type=t}catch{}};
 async function micOn(){
-  if(MIC.st?.getAudioTracks()[0]?.readyState==='live')return;micOff();ctx();
-  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+  ctx();if(MIC.st?.getAudioTracks()[0]?.readyState==='live')return;micDrop();
+  const ask1=()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});let st;
+  snd('play-and-record');try{st=await ask1().catch(e=>{if(e?.name!=='InvalidStateError')throw e;snd('auto');return ask1()})}catch(e){snd('playback');throw e}
+  ctx();
   if(!MIC.mod){const u=URL.createObjectURL(new Blob(['registerProcessor("rec",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0}process(i){const x=i[0][0];if(x)for(let k=0;k<x.length;k++){this.b[this.n++]=x[k];if(this.n===1024){this.port.postMessage(this.b.slice());this.n=0}}return true}})'],{type:'text/javascript'}));MIC.mod=ac.audioWorklet.addModule(u)}
   await MIC.mod;MIC.st=st;MIC.src=ac.createMediaStreamSource(st);MIC.nd=new AudioWorkletNode(ac,'rec');MIC.nd.port.onmessage=e=>MIC.cb?.(e.data);MIC.src.connect(MIC.nd);const z=ac.createGain();z.gain.value=0;MIC.nd.connect(z).connect(ac.destination)}
-function micOff(){MIC.stop?.({t:'off'});MIC.cb=null;if(!MIC.st)return;MIC.st.getTracks().forEach(t=>t.stop());try{MIC.src.disconnect();MIC.nd.disconnect()}catch{}MIC.st=MIC.nd=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}}
+function micOff(){MIC.stop?.({t:'off'});MIC.cb=null;micDrop()}
+function micDrop(){if(!MIC.st)return;MIC.st.getTracks().forEach(t=>t.stop());try{MIC.src.disconnect();MIC.nd.disconnect()}catch{}MIC.st=MIC.nd=null;snd('playback')}
+// 마이크를 못 켠 이유와 해결 방법
+const micWhy=e=>e?.name==='NotAllowedError'?'마이크가 막혀 있어요. 사파리 주소창의 메뉴에서 “웹사이트 설정”을 열고 마이크를 “허용”으로 바꾼 뒤, 화면을 새로고침해 주세요.':e?.name==='NotFoundError'?'이 기기에서 마이크를 찾지 못했어요. 그림을 눌러서 할 수 있어요.':`마이크를 켜지 못했어요. 마이크를 쓰는 다른 앱이나 화면을 닫고 다시 눌러 주세요. (${e?.name||'알 수 없음'})`;
 async function to16(x,sr){if(sr===16000)return x;const n=Math.ceil(x.length*16000/sr),o=new OfflineAudioContext(1,n,16000),b=o.createBuffer(1,x.length,sr),s=o.createBufferSource();b.copyToChannel(x,0);s.buffer=b;s.connect(o.destination);s.start();return(await o.startRendering()).getChannelData(0)}
 // 말이 시작되고 끝날 때까지 듣는다. 결과: heard(알아들음) quiet(조용함) tap(그림 누름) again(다시 듣기) off(그만둠)
 const listen=opts=>new Promise(async done=>{
   let over1=false;const ui=$('picks').firstElementChild,end=r=>{if(over1)return;over1=true;MIC.cb=MIC.stop=null;ui?.classList.remove('live');done(r)};MIC.stop=end;
   if(!MIC.mode)return;try{await micOn()}catch{return end({t:'nomic'})}if(over1)return;
-  ui?.classList.add('live');const sr=ac.sampleRate,buf=[];let fl=.004,on=0,quiet=0,len=0,at=0,all=0,peak=0;
-  MIC.cb=x=>{let s=0;for(const v of x)s+=v*v;const r=Math.sqrt(s/x.length),d=x.length/sr;all+=d;ui?.style.setProperty('--v',Math.min(1,r*9).toFixed(2));
+  ui?.classList.add('live');let fr=0;
+  // 마이크를 켰는데 소리가 하나도 들어오지 않으면 한 번 다시 켜 보고, 그래도 안 되면 그림으로 한다
+  (async()=>{for(let i=0;i<2;i++){await wait(2500);if(over1||fr)return;if(i)return end({t:'nomic'});micDrop();try{await micOn()}catch{return end({t:'nomic'})}}})();
+  const sr=ac.sampleRate,buf=[];let fl=.004,on=0,quiet=0,len=0,at=0,all=0,peak=0;
+  MIC.cb=x=>{fr++;let s=0;for(const v of x)s+=v*v;const r=Math.sqrt(s/x.length),d=x.length/sr;all+=d;ui?.style.setProperty('--v',Math.min(1,r*9).toFixed(2));
     const loud=r>Math.max(.009,fl*3);if(!on&&!loud)fl=fl*.9+r*.1;buf.push(x);len+=x.length;
     if(!on){at=loud?at+d:0;if(at>.07){on=1;quiet=0;all=0}else if(len>sr*.45)len-=buf.shift().length;if(!on&&all>7)end({t:'quiet'});return}
     peak=Math.max(peak,r);quiet=r<Math.max(.008,fl*2.2,peak*.12)?quiet+d:0;if(quiet<.75&&all<5)return;
@@ -994,7 +1004,7 @@ let TS={s:-1};
 const tpic=k=>TP[k]||(/^n\d$/.test(k)?`<b class="tn">${k[1]}</b>`:k==='more'?pic(TS.it||'cake'):pic(k)),tkey=k=>/^n\d$/.test(k)?'en_num_'+k[1]:'en_mk_'+k;
 function chat(){
   const g=game,i0=qi,here=()=>g===game&&qi===i0&&!$('play').hidden;lock=true;
-  const micB=()=>{$('picks').innerHTML=MIC.mode?'<div class="mic" role="status" aria-label="마이크"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="36" y="12" width="28" height="48" rx="14" fill="#fff"/><path d="M24 46a26 26 0 0 0 52 0M50 72v14M34 88h32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>':'';fit()};
+  const micB=()=>{$('picks').innerHTML=MIC.mode?'<div class="mic" role="status" aria-label="마이크"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="36" y="12" width="28" height="48" rx="14" fill="#fff"/><path d="M24 46a26 26 0 0 0 52 0M50 72v14M34 88h32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>':MIC.no?'<p class="mno">마이크가 멈췄어요. 그림을 눌러서 계속해요.</p>':'';fit()};
   if(CFG.mic===false)MIC.mode=false;
   if(MIC.mode===null)return consent();
   if(!qi||TS.s<0)return choose();
@@ -1005,11 +1015,11 @@ function chat(){
     t.querySelector('#mn').onclick=()=>{MIC.mode=false;$('stage').innerHTML='';chat()};
     t.querySelector('#my').onclick=async e=>{e.target.disabled=true;const m=$('mp');
       if(!navigator.mediaDevices?.getUserMedia){m.textContent='여기서는 마이크를 쓸 수 없어요. 깃허브 주소를 사파리에서 열어 주세요. 지금은 그림을 눌러서 할 수 있어요.';return}
-      try{await micOn()}catch{if(here())m.textContent='마이크가 허용되지 않았어요. 사파리 주소창의 설정에서 마이크를 허용하거나, 그림을 눌러서 해 주세요.';e.target.disabled=false;return}
+      m.textContent='마이크를 켜는 중이에요. 허용 창이 뜨면 “허용”을 눌러 주세요.';try{await micOn();MIC.no=0}catch(x){if(here())m.textContent=micWhy(x);e.target.disabled=false;return}
       try{m.textContent='귀를 준비하는 중이에요…';await ear()}catch{micOff();if(here()){m.textContent='말을 알아듣는 파일을 받지 못했어요. 인터넷을 확인하거나, 그림을 눌러서 해 주세요.';e.target.disabled=false}return}
       if(!here())return micOff();MIC.mode=true;$('stage').innerHTML='';chat()}}
   function choose(){
-    const t=H(`<div class="tks">${TK.map((s,i)=>`<button data-s="${i}" aria-label="${s.nm}"><span>${pal(s.who)}</span><i>${tpic(s.ic)}</i></button>`).join('')}</div>`);$('stage').append(t);ask=['en_tk_pick'];lock=false;say('en_tk_pick');
+    const t=H(`<div class="tks">${TK.map((s,i)=>`<button data-s="${i}" aria-label="${s.nm}"><span>${pal(s.who)}</span><i>${tpic(s.ic)}</i></button>`).join('')}</div>`);$('stage').append(t);if(!MIC.mode&&CFG.mic!==false){$('picks').innerHTML='<button class="big" id="mre">마이크 켜기</button>';$('mre').onclick=()=>{hush();MIC.mode=null;$('stage').innerHTML=$('picks').innerHTML='';chat()}}ask=['en_tk_pick'];lock=false;say('en_tk_pick');
     t.onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;hush();beep(523,784);TS={s:+b.dataset.s,it:'',n:1};$('stage').innerHTML='';turn()}}
   async function turn(){
     const S=TK[TS.s],[q0,f,re]=S.t[qi],op=f(),any=op[0]==='name',Q='en_tk_'+q0;let tg=null,bad=0,qt=0;
@@ -1023,7 +1033,7 @@ function chat(){
       await say(bad||qt?50:MIC.mode?'en_tk_turn':50);if(!here())return;if(MIC.mode)beep(880);await wait(140);if(!here())return;
       const r=await listen(any?null:tg&&bad>1?null:op);if(!here())return;let k=null;
       if(r.t==='off')return;
-      if(r.t==='nomic'){MIC.mode=false;micB();await say('en_tk_try',...models());continue}
+      if(r.t==='nomic'){MIC.mode=false;MIC.no=1;micB();await say('en_tk_try',...models());continue}
       if(r.t==='again'){await say(...first);continue}
       if(r.t==='tap'){tg=r.k;if(!MIC.mode||qt>1)k=r.k;else{await say(...model(tg));continue}}
       if(r.t==='heard'){if(any)k=op[0];else if(!r.k)k=tg;else if(r.sure||r.k===tg&&bad)k=r.k;else{bad++;miss++;act(who,'shy');tg=r.k;
@@ -1304,7 +1314,7 @@ function kidUI(){
   <section><h3>온라인 저장</h3>${!ONL?'<small>지금 여신 화면에서는 기록이 이 기기에만 저장돼요. 깃허브 주소(papaleon23.github.io/animal-playground)에서 열면 온라인 저장을 쓸 수 있어요.</small>':a?`<p class="km">${esc(a.mail)} 계정에 연결됐어요.${KID.sv?' 마지막 저장: '+new Date(KID.sv).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):''}</p><div class="seg"><button id="ksync">지금 저장하기</button><button id="kpw">비밀번호 바꾸기</button><button id="kout">잠그기 (로그아웃)</button></div>`
    :`<form class="kf" id="fmail"><input id="kmail" type="email" required autocomplete="email" placeholder="보호자 이메일" aria-label="보호자 이메일" value="${esc(v)}"><button>로그인 메일 받기</button></form>${sent?`<p class="km">${esc(sent)}로 메일을 보냈어요. <b>이 기기에서</b> 메일을 열고 링크를 눌러 주세요.</p><form class="kf" id="fpaste"><input id="kpaste" autocomplete="off" placeholder="링크를 눌러도 안 되면 링크를 복사해 붙여 넣기" aria-label="메일 링크 붙여 넣기" value="${esc(pv)}"><button>확인</button></form>`:'<small>비밀번호 없이, 메일로 받은 링크를 누르면 로그인돼요. 아이 이름과 놀이 기록만 저장해요.</small>'}`}<p class="km" aria-live="polite">${esc(kmsg)}</p></section>
   <section><h3>우리 아이 꾸러미</h3><p class="km">${PACK?'들어 있는 친구: '+Object.values(PACK.people).map(x=>esc(x.name)).join(', ')+`<br>새 목소리: ${Object.keys(PACK.voice||{}).length?Object.keys(PACK.voice).length+'개 들어 있어요':'없어요. 새 꾸러미 파일로 바꿔 주세요'}`:'아직 꾸러미가 없어요.'}</p><div class="seg"><button id="kpk">${PACK?'다른 꾸러미로 바꾸기':'꾸러미 파일 고르기'}</button>${PACK?'<button id="kpx">꾸러미 지우기</button>':''}<input type="file" id="kpf" accept=".json,application/json" hidden></div><small>아이 이름과 그림이 든 파일이에요. 이 기기와, 로그인하면 내 계정만 열 수 있는 저장칸에만 보관해요.</small><p class="km" aria-live="polite">${esc(pmsg)}</p></section>
-  <section><h3>놀이별 단계</h3>${gs.length?`<table class="kt"><thead><tr><th>놀이</th><th>지금 단계</th><th>바로 맞힘</th><th>논 판</th></tr></thead><tbody>${gs.map(g=>{const k=KID.g[g],m=Math.round(k.h.reduce((x,y)=>x+y,0)/Math.max(1,k.h.length));return`<tr><td>${G[g][2]}</td><td>${FREE.includes(g)?'단계 없음':`<span class="kd" role="img" aria-label="6단계 중 ${k.s+1}단계">${[0,1,2,3,4,5].map(i=>`<i class="${i<=k.s?'on':''}"></i>`).join('')}</span>`}</td><td>${FREE.includes(g)?'-':m+'%'}</td><td>${k.n}</td></tr>`}).join('')}</tbody></table><small>바로 맞힘은 최근 열 판에서 한 번에 맞힌 문제의 비율이에요.</small><div class="seg"><button id="kclr">${sure?'정말 지울까요? 한 번 더 누르면 지워요':'단계와 기록 지우기'}</button></div>`:'<small>한 판을 끝내면 여기에 놀이마다 단계가 나와요.</small>'}</section>`;
+  <section><h3>놀이별 단계</h3>${gs.length?`<table class="kt"><thead><tr><th>놀이</th><th>지금 단계</th><th>바로 맞힘</th><th>논 판</th></tr></thead><tbody>${gs.map(g=>{const k=KID.g[g],m=Math.round(k.h.reduce((x,y)=>x+y,0)/Math.max(1,k.h.length));return`<tr><td>${G[g][2]}</td><td>${FREE.includes(g)?'단계 없음':`<span class="kd" role="img" aria-label="6단계 중 ${k.s+1}단계">${[0,1,2,3,4,5].map(i=>`<i class="${i<=k.s?'on':''}"></i>`).join('')}</span>`}</td><td>${FREE.includes(g)?'-':m+'%'}</td><td>${k.n}</td></tr>`}).join('')}</tbody></table><small>바로 맞힘은 최근 열 판에서 한 번에 맞힌 문제의 비율이에요.</small><div class="seg"><button id="kclr">${sure?'정말 지울까요? 한 번 더 누르면 지워요':'단계와 기록, 별 조각 지우기'}</button></div>`:'<small>한 판을 끝내면 여기에 놀이마다 단계가 나와요.</small>'}</section>`;
   if(ac1&&$(ac1)?.matches('#kid input'))$(ac1).focus()}
 $('kid').onsubmit=async e=>{e.preventDefault();const f=e.target.id;
   if(f==='fname'){const n=$('kname').value.trim();if(!n)return;KID.name=n;KID.nd=true;saveK();naming();$('kname').blur();$('saved').textContent=`${n} 이름을 저장했어요.`;kmsg='';kidUI();return sync()}
@@ -1321,7 +1331,7 @@ $('kid').onclick=async e=>{const i=e.target.id;
   if(i==='ksync'){e.target.disabled=true;await sync();kidUI()}
   if(i==='kpw')return lockUI('set');
   if(i==='kout'){await sync();setTimeout(()=>lockUI());const a=KID.au;KID.au=null;sent='';kmsg='로그아웃했어요. 기록은 이 기기에도 남아 있어요.';saveK();kidUI();if(a)fetch(SB+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:PK,Authorization:'Bearer '+a.at}}).catch(()=>{})}
-  if(i==='kclr'){if(!sure){sure=true;return kidUI()}sure=false;KID.g={};KID.q=[];KID.r=Date.now();saveK();kmsg='';if(KID.au&&KID.id)try{await api('/rest/v1/plays?child=eq.'+KID.id,{m:'DELETE'});await sync()}catch{kmsg='온라인 기록은 아직 못 지웠어요. 인터넷을 확인하고 다시 해 주세요.'}$('saved').textContent='단계와 기록을 지웠어요.';kidUI()}};
+  if(i==='kclr'){if(!sure){sure=true;return kidUI()}sure=false;KID.g={};KID.q=[];KID.r=Date.now();saveK();clearS();kmsg='';if(KID.au&&KID.id)try{await api('/rest/v1/plays?child=eq.'+KID.id,{m:'DELETE'});await sync()}catch{kmsg='온라인 기록은 아직 못 지웠어요. 인터넷을 확인하고 다시 해 주세요.'}$('saved').textContent='단계와 기록, 별 조각을 지웠어요.';kidUI()}};
 $('kid').onchange=async e=>{if(e.target.id!=='kpf'||!e.target.files[0])return;
   try{const p=okPack(JSON.parse(await e.target.files[0].text()));if(!p)throw 0;await putPack(p);KID.p=Date.now();KID.px=0;saveK();pmsg='꾸러미를 넣었어요.'}catch{pmsg='이 파일은 쓸 수 없어요. 받은 꾸러미 파일을 골라 주세요.';return kidUI()}kidUI();sync()};
 $('reg').onclick=()=>$('gear').click();
@@ -1375,7 +1385,7 @@ $('lkf').onclick=async e=>{const i=e.target.id,t=x=>$('lkm').textContent=x;
 
 /* ---------- 별 조각 이야기: 장소마다 한 판 끝내면 조각 하나, 날마다 새로 ---------- */
 let S0={d:today(),got:[0,0,0],fin:0};try{const o=JSON.parse(localStorage.getItem('animal-star'));if(o?.d===S0.d&&o.got?.length===3)S0=o}catch{}
-const STAR=()=>{if(S0.d!==today())S0={d:today(),got:[0,0,0],fin:0};return S0},saveS=()=>{try{localStorage.setItem('animal-star',JSON.stringify(S0))}catch{}},allS=()=>STAR().got.every(Boolean)&&!STAR().fin;
+const STAR=()=>{if(S0.d!==today())S0={d:today(),got:[0,0,0],fin:0};return S0},saveS=()=>{try{localStorage.setItem('animal-star',JSON.stringify(S0))}catch{}},clearS=()=>{S0={d:today(),got:[0,0,0],fin:0};saveS()},allS=()=>STAR().got.every(Boolean)&&!STAR().fin;
 const star1=`<svg viewBox="0 0 100 100" aria-hidden="true">${SH[3]}</svg>`;
 const HS=[ // 장소 그림: 배우는 집, 돌보는 집, 놀이방
 '<path d="M30 92h140v88H30z" fill="#fff3d6"/><path d="M18 94L100 34l82 60z" fill="#2f7de1"/><path d="M100 8v30" /><path d="M100 8l30 9-30 10z" fill="#ffc928"/><rect x="84" y="130" width="32" height="50" rx="4" fill="#b9774a"/><rect x="44" y="108" width="28" height="28" rx="4" fill="#bfe8ff"/><rect x="128" y="108" width="28" height="28" rx="4" fill="#bfe8ff"/><circle cx="100" cy="74" r="13" fill="#fff"/><path d="M100 66v8h6" fill="none"/>',
