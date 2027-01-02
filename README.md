@@ -51,9 +51,20 @@
 
 ## 영어로 말하기
 
-- 동물이 영어로 묻고, 들려준 표현으로 아이가 대답하면 이야기가 네 번 이어지고, 헤어지는 인사는 문제로 세지 않습니다. 상황과 대답은 `index.html`의 `TK`, 말은 `js/lines.js`의 `en_tk_`·`en_mk_`·`en_tr_`에 있습니다.
+- 장소(캠핑, 놀이터, 식당, 마트, 바닷가, 놀이방, 아침의 집, 잠자는 방)를 배경으로 동물이 상황을 만들면, 아이가 그때 필요한 말을 합니다. 장소는 판마다 차례로 바뀌고, 누르지 않아도 이어집니다. 대화와 배경은 `js/talk.js`에 있습니다.
+- 대답 문장은 아이 차례 전에 두세 낱말씩 끊어 천천히 들려주고, 잘 안 되면 한 문장만 골라 다시 들려줍니다. 단계가 오르면 같은 상황에서 더 긴 문장을 배웁니다. 헤어지는 인사는 문제로 세지 않습니다.
+- 표현을 고른 근거: 영어를 처음 배우는 유아가 "I want ___", "Let's play ___"처럼 통째로 익혀 바꿔 쓰는 말 https://files.coxcampus.org/4stagessecondlanguage.pdf , https://www.cde.ca.gov/sp/Cd/re/documents/psenglearnersed2.pdf (49쪽) / 어린이 영어 첫 단계의 부탁·제안 표현 https://www.cambridgeenglish.org/es/Images/young-learners-handbook-2024.pdf / 만 4세의 말과 사회성 발달 https://www.cdc.gov/act-early/milestones/4-years.html
 - 목소리는 `speech/`의 모델이 기기 안에서만 알아듣습니다. 보내거나 저장하지 않습니다. 자세한 내용은 `speech/README.md`에 있습니다.
 - 마이크가 없거나 거절하면 그림을 눌러서 할 수 있습니다.
+
+### AI와 대화
+
+- 로그인하면 정해진 대화 대신 AI(Anthropic의 Claude)가 아이 단계에 맞춰 매번 새 대화를 만듭니다. 단계는 한 낱말 대답(1)부터 6~8낱말 대답(6)까지이고, 잘하면 올라가고 어려워하면 내려갑니다. 설정의 "영어로 말하기: 대화"에서 끌 수 있습니다.
+- 목소리는 기기 밖으로 나가지 않습니다. 기기가 글자로 바꾼 대답, 단계, 장소와 상황, 전에 나온 질문만 보냅니다. 글자에서 이름처럼 보이는 낱말과 숫자는 빼고 보내지만, 완벽하게 걸러지지는 않습니다. 아이 이름은 보내지 않고, 대화는 데이터베이스에 저장하지 않습니다.
+- 서버 프로그램은 `supabase/functions/talk`, 쓸 수 있는 보호자와 하루 횟수(200번) 확인은 `supabase/migrations/ai_talk.sql`입니다. 로그인 확인은 프로그램 안에서 `ai_take()`로 하므로 `verify_jwt`를 끄고 올립니다.
+- AI 비밀 키는 Supabase의 Edge Function secrets에 `ANTHROPIC_API_KEY`라는 이름으로만 넣습니다. 이 저장소에는 넣지 않습니다. `TALK_MODEL`을 넣으면 모델을 바꿀 수 있습니다(기본 `claude-opus-5-6`).
+- 로그인하지 않았거나 키가 없거나 연결이 안 되면 정해진 대화로 합니다.
+- 어린이가 쓰는 서비스에 대한 Anthropic의 지침: https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors
 
 ## 비밀번호와 비공개 꾸러미
 

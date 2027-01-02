@@ -31,20 +31,29 @@ async function run(h, ids) {
   const o = (await dec.run(f, ['logits'])).logits, V = o.dims[2], D = o.data;
   return (b, p) => { const s = (b * L + p) * V, a = D.subarray(s, s + V); let m = -1e9, k = 0; for (let i = 0; i < V; i++) if (a[i] > m) { m = a[i]; k = i } let z = 0; for (let i = 0; i < V; i++) z += Math.exp(a[i] - m); z = m + Math.log(z); return { k, lp: a[k] - z, of: i => a[i] - z } };
 }
+// AI 대화는 대답이 그때그때 정해진다: 글을 모델의 글자 조각으로 바꾸고, 들은 조각을 다시 글로 바꾼다
+let PC = null, VC = null;
+const pieces = async () => PC ??= await (await fetch(new URL('tokens.json', self.location.href))).json().then(a => { VC = new Map(a.map((p, i) => [p, i + 259])); return a });
+function bpe(t) {
+  const w = [...('\u2581' + t.replace(/ /g, '\u2581'))];
+  for (;;) { let b = 1e9, at = -1; for (let i = 0; i < w.length - 1; i++) { const v = VC.get(w[i] + w[i + 1]); if (v < b) { b = v; at = i } } if (at < 0) return w.map(x => VC.get(x) ?? 0); w.splice(at, 2, w[at] + w[at + 1]) }
+}
+const text = ids => ids.filter(i => i >= 259).map(i => PC[i - 259] || '').join('').replace(/\u2581/g, ' ').trim();
 async function hear(x, opts) {
+  const ai = typeof opts[0] === 'object', Q = {}; if (ai) { await pieces(); opts.forEach(o => Q[o.k] = o.t.flatMap(t => { t = t.replace(/[.!?]+$/, ''); t = t[0].toUpperCase() + t.slice(1); return ['.', '!', '?'].map(e => bpe(t + e)) })); opts = Object.keys(Q) }
   const h = (await enc.run({ input_values: T('float32', x, [1, x.length]), attention_mask: T('int64', new BigInt64Array(x.length).fill(1n), [1, x.length]) })).last_hidden_state;
   // 자유롭게 들었을 때의 점수: 이보다 많이 낮으면 다른 말을 한 것
-  let g = 0; const ids = [1], gs = [0]; for (let i = 0; i < 12; i++) { const r = (await run(h, [ids]))(0, ids.length - 1); g += r.lp; gs.push(g); ids.push(r.k); if (r.k === 2) break }
+  let g = 0; const ids = [1], gs = [0]; for (let i = 0; i < (ai ? 24 : 12); i++) { const r = (await run(h, [ids]))(0, ids.length - 1); g += r.lp; gs.push(g); ids.push(r.k); if (r.k === 2) break }
   // 이름처럼 뒤가 사람마다 다른 말(OPEN)은 앞부분만 비교한다
-  const all = opts.flatMap(k => OPEN[k] ? OPEN[k].map(t => [k, [1, ...t], 1]) : P[k].map(t => [k, [1, ...t, 2]])), m = Math.max(...all.map(a => a[1].length)), best = {}, per = {}, off = {};
+  const all = opts.flatMap(k => !ai && OPEN[k] ? OPEN[k].map(t => [k, [1, ...t], 1]) : (ai ? Q : P)[k].map(t => [k, [1, ...t, 2]])), m = Math.max(...all.map(a => a[1].length)), best = {}, per = {}, off = {}, long = {};
   for (let i = 0; i < all.length; i += 16) {
     const q = all.slice(i, i + 16), f = await run(h, q.map(([, t]) => [...t, ...Array(m - t.length).fill(2)].slice(0, -1)));
-    q.forEach(([k, t, open], b) => { let s = 0; for (let j = 0; j < t.length - 1; j++) s += f(b, j).of(t[j + 1]); const n = t.length - 1; if (s > (best[k] ?? -1e9)) { best[k] = s; per[k] = s / n; off[k] = (open ? gs[Math.min(n, gs.length - 1)] : g) - s } });
+    q.forEach(([k, t, open], b) => { let s = 0; for (let j = 0; j < t.length - 1; j++) s += f(b, j).of(t[j + 1]); const n = t.length - 1; if (s > (best[k] ?? -1e9)) { best[k] = s; per[k] = s / n; long[k] = n; off[k] = (open ? gs[Math.min(n, gs.length - 1)] : g) - s } });
   }
   // d: 자유롭게 들은 것과의 차이, q: 낱말 조각마다의 확신. 둘 다 좋아야 그 말을 한 것이다.
   // 잡음이나 한국어는 d가 작아도 q가 낮다. 기준은 맞는 말 196개와 틀린 소리 476개를 넣어 보고 정했다
-  const k = Object.keys(best).sort((a, b) => best[b] - best[a])[0], d = off[k], q = per[k], empty = ids.length < 3;
-  return { k, sure: !empty && d < 6 && q > -1.3, near: !empty && d < 8 && q > -1.6, close: !empty && d < 11 && q > -2.3, d, q, empty, ids };
+  const k = Object.keys(best).sort((a, b) => best[b] - best[a])[0], d = off[k], q = per[k], empty = ids.length < 3, m2 = ai ? Math.max(0, long[k] - 6) * .8 : 0; // 긴 문장은 차이도 길이만큼 쌓인다
+  return { k, sure: !empty && d < 6 + m2 && q > -1.3, near: !empty && d < 8 + m2 && q > -1.6, close: !empty && d < 11 + m2 && q > -2.3, d, q, empty, ids, text: ai ? text(ids) : '', clear: g / (ids.length - 1) };
 }
 onmessage = async e => {
   const m = e.data;
