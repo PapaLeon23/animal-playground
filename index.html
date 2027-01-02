@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
 <main id="lock" hidden><form id="lkf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#3a2348" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#ffc928" stroke="#3a2348" stroke-width="6"/><circle cx="50" cy="64" r="7" fill="#3a2348"/><path d="M50 66v13" stroke="#3a2348" stroke-width="7" stroke-linecap="round"/></svg><div id="lkb"></div><p id="lkm" aria-live="polite"></p></form></main>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 21판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 22판)</small></main>
 <main id="map" hidden><div id="mtop"><button id="mtc" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="mtx" aria-live="polite"></p><div id="mst" role="img"></div><button class="rnd" id="mgear" aria-label="설정"></button></div><div id="mpl"></div><div id="mbt"><div id="mkd" aria-hidden="true"></div><button id="story">이야기 보기</button></div><button id="nopk" hidden>보호자님, 아이들 그림이 아직 없어요. 눌러서 꾸러미 파일을 넣어 주세요.</button></main>
 <main id="fin" hidden><div id="fcf" aria-hidden="true"></div><h1></h1><div class="eg"><div id="fg"></div><div id="ft"></div></div><button class="big a" id="fgo">지도로 가기</button></main>
 
@@ -106,7 +106,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 .two{display:flex;gap:16px;width:100%;height:100%;max-width:1150px}
 .side{flex:1 1 0;min-height:0;overflow:hidden;border-radius:40px;background:#fff9;border:6px solid #fff;display:flex;align-items:center;justify-content:center;position:relative}
 .side .cnt{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;border-radius:99px;min-width:72px;height:72px;display:grid;place-items:center;font-size:44px;border:4px solid #fff;z-index:2}
-@media(orientation:portrait){.two{flex-direction:column}}
+@media(orientation:portrait){.two{flex-direction:column}}.two.n4{display:grid;grid-template:1fr 1fr/1fr 1fr}.n4 .side{min-width:0}.n4 .cnt{top:8px;left:8px;transform:none;min-width:54px;height:54px;font-size:32px}
 /* 버스 */
 .trip{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}
 .bus{width:calc(var(--s)*6.2);flex:none}.seats{display:flex;width:calc(var(--s)*5);height:calc(var(--s)*.9);margin-left:calc(var(--s)*.15)}.seats .an{height:calc(var(--s)*.86)}.seats .an svg{height:calc(var(--s)*1.06)}
@@ -337,7 +337,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 <div id="tell" hidden><div class="star"></div><p></p></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><form id="gform"><h2 id="gt">보호자 확인</h2><div id="mul" style="display:block"></div><input id="ans" type="text" inputmode="numeric" autocomplete="off" aria-label="곱셈 답"><p id="gmsg" aria-live="polite"></p><div><button type="button" id="gno">닫기</button><button type="submit">열기</button></div></form></div>
 
-<script src="js/lines.js?v=ebcd851c"></script><script src="js/talk.js?v=18"></script>
+<script src="js/lines.js?v=76fc29c3"></script><script src="js/talk.js?v=18"></script>
 <script>{
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),H=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
@@ -852,13 +852,18 @@ function count(){
   say(...ask);
 }
 function compare(){
-  const more=qi%2===0,[lo,d]=[[[R(1,2),R(3,5)],[R(1,3),R(3,4)],[R(2,3),3],[R(2,4),3],[R(3,5),3]],[[R(2,4),3],[R(3,5),3],[R(3,6),2],[R(4,7),2],[R(5,8),2]],[[R(4,6),2],[R(4,7),2],[R(4,7),1],[R(5,8),1],[R(6,9),1]]][X.lv][st()],ks=mix(K).slice(0,2),ns=mix([lo,lo+d]),good=ns.indexOf(more?lo+d:lo),q=more?'qmore':'qless';ask=[q];
-  $('stage').innerHTML=`<div class="two">${ks.map((k,i)=>`<button class="side" aria-label="${A[k].n} 쪽"><span class="herd">${an(k).repeat(ns[i])}</span></button>`).join('')}</div>`;
-  const sides=[...$('stage').querySelectorAll('.side')],nums=()=>sides.forEach((s,i)=>s.querySelector('.cnt')||s.insertAdjacentHTML('beforeend',`<span class="cnt in">${ns[i]}</span>`)),tell=(more?'more_':'less_')+ks[good];
-  sides.forEach((s,i)=>s.onclick=()=>{if(lock)return;if(i===good){nums();right(s,tell)}else wrong(s,'again',q)});
-  hint=()=>{nums();sides[good].classList.add('hint');say(tell,'glow')};
-  fit=()=>sides.forEach(s=>size(s.firstChild,Math.max(...ns),s.clientWidth-20,s.clientHeight-(innerHeight<innerWidth?150:20),s.clientWidth>s.clientHeight*1.4?[5,4]:[2,3,4]));
-  say(q);
+  // 1~2단계는 두 묶음, 3~4단계는 세 묶음, 5~6단계는 네 묶음. 정답 묶음은 바로 다음 묶음과 d만큼 차이 나고, 모든 수가 서로 다르다
+  const more=qi%2===0,lv=X.lv,N=2+lv,i=st(),ks=mix(K).slice(0,N);let v;
+  if(N<3){const [lo,d]=[[R(1,2),R(3,5)],[R(1,3),R(3,4)],[R(2,3),3],[R(2,4),3],[R(3,5),3]][i];v=more?[lo+d,lo]:[lo,lo+d]}
+  else{const d=[[3,2,2,2,1],[2,2,1,1,1]][lv-1][i],[a,b]=(more?[[[6,8],[7,9],[7,9],[8,10],[8,10]],[[7,9],[8,10],[8,10],[9,10],[9,10]]]:[[[1,3],[1,4],[2,4],[2,5],[3,5]],[[2,4],[3,5],[3,5],[4,6],[4,6]]])[lv-1][i],g=more?-1:1,x=R(a,b),y=x+g*d;
+    v=[x,y,...mix([1,2,3,4].map(k=>y+g*k).filter(k=>k>0&&k<11)).slice(0,N-2)]}
+  const ns=mix(v),good=ns.indexOf(v[0]),q=N<3?[more?'qmore':'qless']:rv(more?'qmost':'qleast',more?'qmore':'qless');ask=[...q];
+  $('stage').innerHTML=`<div class="two n${N}">${ks.map((k,i)=>`<button class="side" aria-label="${A[k].n} 쪽"><span class="herd">${an(k).repeat(ns[i])}</span></button>`).join('')}</div>`;
+  const sides=[...$('stage').querySelectorAll('.side')],nums=()=>sides.forEach((s,i)=>s.querySelector('.cnt')||s.insertAdjacentHTML('beforeend',`<span class="cnt in">${ns[i]}</span>`)),t0=(more?'more_':'less_')+ks[good],tell=N<3?[t0]:rv((more?'most_':'least_')+ks[good],t0);
+  sides.forEach((s,i)=>s.onclick=()=>{if(lock)return;if(i===good){nums();right(s,...tell)}else wrong(s,'again',...q)});
+  hint=()=>{nums();sides[good].classList.add('hint');say(...tell,'glow')};
+  fit=()=>sides.forEach(s=>size(s.firstChild,Math.max(...ns),s.clientWidth-20,s.clientHeight-(N<4&&innerHeight<innerWidth?150:20),s.clientWidth>s.clientHeight*1.4?[5,4]:[2,3,4]));
+  say(...q);
 }
 /* ---------- 영어 놀이: 듣고 바로 움직이기 ---------- */
 A.dino={n:'공룡',m:'#6cc55f',l:'#2f7a28',b:'#d9f2b4',p:'#d9f2b4',t:'<path d="M84 118q26 4 30-22-2 40-32 34z"/><path d="M104 112l12-2-6-9zM98 120l9 6 1-11z" fill="#ffb400"/>',h:'<path d="M38 22l-3-16 13 8zM54 15l6-15 6 15zM72 14l13-8-3 16z" fill="#ffb400"/><path d="M24 44Q24 14 60 14t36 30q4 32-36 32T24 44z"/><ellipse cx="60" cy="60" rx="27" ry="15" fill="#9bdc8c"/><g fill="#2f7a28" stroke="none"><circle cx="53" cy="53" r="2.500"/><circle cx="67" cy="53" r="2.500"/></g><path d="M44 62q16 12 32 0" class="mo"/><path d="M50 65l3 5 4-4zM63 66l4 4 3-5z" fill="#fff" stroke="none"/>'};
