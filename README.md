@@ -36,7 +36,7 @@
 ## 출처
 
 - 한국어 목소리: ElevenLabs https://elevenlabs.io (아직 바꾸지 않은 일부 대사는 아래 모델)
-- 꾸러미에 넣는 아이 목소리: 타입캐스트 https://typecast.ai (무료 플랜, 출처 표기 필수: https://typecast.ai/kr/guideline )
+- 꾸러미에 넣는 아이 목소리: 타입캐스트 https://typecast.ai
 - 영어와 일부 한국어 목소리: AI 음성 모델 Supertone Supertonic 3 (OpenRAIL-M) https://huggingface.co/Supertone/supertonic-3
 - 글꼴: Jua https://fonts.google.com/specimen/Jua , Andika https://fonts.google.com/specimen/Andika
 - 동물 그림과 문제는 이 게임을 위해 새로 만들었습니다.
