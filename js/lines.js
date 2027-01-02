@@ -80,7 +80,7 @@ const EN=['','one','two','three','four','five','six','seven','eight','nine','ten
 Object.assign(L,{i18:'엘리베이터 미션 놀이야! 층마다 숨어 있는 퀴즈를 풀어 보자!',en_i18:"Let's ride the elevator! Solve a quiz on every floor!",endg18:'딩동! 층마다 미션을 모두 해냈어! 정말 대단해!',en_end18:'Ding dong! You solved every quiz!',en_howmany:'How many friends are in the elevator now?',en_together:"Let's count together!",en_again:'Try again!',en_glow:'Press the shiny one!',
 m_cmp:'어느 쪽이 더 많을까? 더 많은 쪽을 눌러 봐!',en_m_cmp:'Which side has more?',m_cmpl:'어느 쪽이 더 적을까? 더 적은 쪽을 눌러 봐!',en_m_cmpl:'Which side has fewer?',
 m_gap:'숫자가 하나 빠졌어! 물음표에는 어떤 숫자가 들어갈까?',en_m_gap:'One number is missing! What is it?',m_big:'가장 큰 숫자를 찾아서 눌러 봐!',en_m_big:'Find the biggest number!',
-m_chk:'다 담았으면 초록 단추를 눌러 줘!',en_m_chk:'All done? Press the green button!'});
+g_chk:'다 줬으면 초록 단추를 눌러 줘!',g_over:'앗, 너무 많아! 다시 하나씩 세면서 줘 볼까?',g_more:'조금 모자라! 더 주면 돼!',m_chk:'다 담았으면 초록 단추를 눌러 줘!',en_m_chk:'All done? Press the green button!'});
 for(let n=1;n<11;n++){const s=SHOPS[n-1],o=n>1;
  L['f_'+n]=`${SN(n)} 층!`;L['go_'+n]=`다음 미션은 ${SN(n)} 층이야! ${SN(n)} 층을 눌러 봐!`;L['m_a'+n]=`정답은 ${SN(n)}${'2459'.includes(n)?'였':'이었'}지? 정답이랑 똑같은 층으로 가 보자!`;
  L['m_s'+n]=`딩동! ${SN(n)} 층, ${s[0]}에 도착!`;L['m_c'+n]=s[2];if(o)L['m_o'+n]=`${few(n)} 개 주세요! 바구니에 담아 줘!`;
