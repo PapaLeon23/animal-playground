@@ -1,57 +1,161 @@
-// 영어로 말하기: 장소를 배경으로 두고, 그곳에서 만 4세 아이가 쓸 만한 말을 배운다.
-// "I want ___", "Can I have ___?", "Let's ___"처럼 통째로 익혀 바꿔 쓰는 말을 골랐다. 근거 자료는 README에 있다.
-// t: [그림, 동물의 말, 대답들]. 대답: [그림, 짧은 말(1~2단계), 보통(3~4단계), 긴 말(5~6단계), 동물의 맞장구]
-// th: AI 대화에서 매번 바뀌는 상황
+// 영어로 말하기: 장소를 배경으로 두고, 한 판에 표현 하나만 다섯 상황에서 되풀이한다.
+// 아이가 글을 못 읽어도 되도록 고르는 답을 두지 않는다. 표현을 고른 근거 자료는 README에 있다.
+// x: 표현들. ko: 보호자가 볼 뜻, t: [짧은 말(1~2단계), 보통(3~4단계), 긴 말(5~6단계)], s: [그림, 동물의 말, 아이가 말한 뒤 동물의 대답]
 const DAY = [
-  { k: 'camp', nm: '캠핑', who: 'bear', bye: 'What a fun day! Good night!', t: [
-    ['⛺', "Let's put up the tent!", [['🙋', 'Help me, please!', 'Can you help me?', 'Can you help me with the tent?', 'Sure! I can help you!'], ['💪', 'I can do it!', 'I can do it myself!', 'I can hold this for you, bear!', 'Wow! You are so strong!']]],
-    ['🔥', 'Look! A campfire!', [['🥵', "It's hot!", "Be careful! It's hot!", 'Be careful! The fire is very hot!', 'Okay! I will be careful!'], ['🥰', 'So warm!', "It's so warm and nice.", "I like the fire. It's so warm!", 'I like it too!']]],
-    ['🍡', 'Do you want a marshmallow?', [['👍', 'Yes, please!', 'Yes! I want one, please.', 'Yes, please! I want two big ones!', 'Here you are! Yum yum!'], ['🙅', 'No, thank you!', 'No, thank you. Not now.', "No, thank you. I don't want one now.", 'Okay! Maybe later!']]],
-    ['✨', 'Look up! So many stars!', [['🤩', 'So pretty!', 'Wow! The stars are pretty!', 'Wow! I can see the big moon!', 'I love the night sky!'], ['🔦', "It's dark!", "It's dark. Hold my hand!", "It's too dark. Can we use a light?", "It's okay! I am here!"]]],
-    ['🏕️', "Let's sleep in the tent!", [['😴', 'Good night!', 'Good night! See you tomorrow!', 'Good night! See you in the morning!', 'Sweet dreams!'], ['🥶', "I'm cold!", "I'm cold. Blanket, please!", "I'm cold. Can I have a blanket?", 'Here is a warm blanket!']]]],
-    th: ['putting up the tent', 'seeing a bug', 'roasting marshmallows', 'a walk in the forest with a flashlight', 'cooking dinner outside', 'stars and the moon', 'hearing an owl', 'rain on the tent'] },
-  { k: 'park', nm: '놀이터', who: 'rabbit', bye: 'That was so fun! Bye bye!', t: [
-    ['🛝', 'We are at the playground!', [['👏', "Let's go!", "Let's go to the slide!", "Let's go down the big slide together!", 'Yay! Here we go!'], ['👋', 'Push me, please!', 'Can you push me?', 'Can you push me on the swing?', 'Sure! One, two, three!']]],
-    ['🏃', 'Wow! You are so fast!', [['👀', 'Look at me!', 'Look at me! I can jump!', 'Look at me! I can jump so high!', 'Wow! That is so high!'], ['💨', 'Catch me!', "You can't catch me!", 'I can run very fast! Catch me!', 'Wait for me!']]],
-    ['🤔', 'Do you need something?', [['🚽', 'Potty, please!', 'I need to go potty.', 'I need to go to the bathroom now.', "Okay! Let's go!"], ['🥤', "I'm thirsty!", "I'm thirsty. Water, please!", "I'm thirsty. Can I have some water?", 'Here you are!']]],
-    ['🩹', 'Oops! Did you fall down?', [['😣', 'Ouch! It hurts!', 'Ouch! My knee hurts.', 'My knee hurts. Can you look at it?', 'Oh no! Let me help you!'], ['👌', "I'm okay!", "I'm okay. I can get up.", "I'm okay! I can play again now!", 'Wow! You are so brave!']]]],
-    th: ['the slide and swings', 'needing the bathroom', 'being thirsty', 'meeting a puppy', 'falling down and getting up', 'riding a bike', 'chasing bubbles', 'going home'] },
-  { k: 'eat', nm: '식당', who: 'pig', bye: 'I am so full! Bye bye!', t: [
-    ['📖', 'What do you want to eat?', [['🍜', 'Noodles, please!', 'I want some noodles, please.', 'Can I have some noodles, please?', 'Okay! Good choice!'], ['🍕', 'Pizza, please!', 'I want some pizza, please.', 'Can I have a slice of pizza, please?', 'Okay! Good choice!']]],
-    ['🍽️', 'Here is your food!', [['😊', 'Thank you!', 'Thank you! It looks yummy!', 'Thank you! It smells so good!', "You're welcome!"], ['♨️', "It's too hot!", "It's too hot for me.", "It's too hot. Can you cool it down?", "Let's wait a little!"]]],
-    ['🙋', 'Do you need anything?', [['💧', 'Water, please!', 'Can I have some water?', 'Can I have a cup of cold water?', 'Here you are!'], ['🥄', 'A spoon, please!', 'I need a spoon, please.', 'I dropped my spoon. Can I have another?', 'Here is a clean spoon!']]],
-    ['😋', 'Do you want more?', [['🍚', 'More, please!', 'Can I have some more?', 'Can I have a little more, please?', 'Here is some more!'], ['🙂', "I'm full!", "I'm full. I'm all done!", "I'm full now. It was so yummy!", 'Okay! You are full!']]]],
-    th: ['choosing food', 'food that is too hot', 'needing a spoon or napkin', 'spilling a drink', 'trying a new food', 'sharing food', 'dessert', 'saying thank you'] },
-  { k: 'mart', nm: '마트', who: 'bear', bye: 'Shopping is fun! Bye bye!', t: [
-    ['🛒', "Let's go shopping!", [['🪑', 'I want to sit!', 'Can I sit in the cart?', 'Can I sit in the big cart, please?', 'Okay! Up you go!'], ['🚶', 'I can walk!', 'I want to push the cart.', 'I want to walk and push the cart.', 'Thank you! Slowly, please!']]],
-    ['📝', 'What do we need?', [['🍎', 'Apples!', 'We need some apples.', 'We need some apples. I like red ones!', 'Okay! Let me count!'], ['🥛', 'Milk!', 'We need milk and bread.', 'We need milk. Where is the milk?', 'Here it is!']]],
-    ['🤖', 'Wow! Look at the toys!', [['👆', 'Can I see?', 'Can I see that one?', 'Can I see that blue robot, please?', 'Sure! Here it is!'], ['❤️', 'I like this!', 'I like this one so much!', "I like this one. It's so cool!", 'I like it too!']]],
-    ['💳', "It's time to pay!", [['💵', 'Here you are!', 'Here is the money!', 'Here is the money. Have a nice day!', 'Thank you so much!'], ['🛍️', "It's heavy!", "It's heavy. Help me carry it!", "It's heavy, but I can carry it!", 'Wow! You are so strong!']]]],
-    th: ['riding in the cart', 'finding fruit', 'looking for milk', 'choosing a snack', 'seeing toys', 'asking where something is', 'paying', 'carrying a bag'] },
-  { k: 'beach', nm: '바닷가', who: 'penguin', bye: 'I love the beach! Bye bye!', t: [
-    ['🏖️', 'We are at the beach!', [['🏊', "Let's swim!", "Let's go in the water!", 'Can we go in the water now?', "Yay! Let's swim!"], ['🏰', "Let's dig!", "Let's make a sand castle!", "Let's make a big sand castle together!", 'Good idea!']]],
-    ['🌊', 'Here comes a big wave!', [['😨', "I'm scared!", "I'm scared. Stay with me!", "It's so big. I'm a little scared!", "It's okay! I am here!"], ['😆', 'This is fun!', 'This is so much fun!', 'I love the waves! This is fun!', 'Splash! Splash!']]],
-    ['🔍', 'What did you find?', [['🐚', 'A shell!', 'I found a pretty shell!', 'I found a shell. This is for you!', 'Wow! Thank you!'], ['🦀', 'A crab!', 'Look! I see a crab!', 'Look! The little crab is so fast!', 'Hello, little crab!']]],
-    ['☀️', 'The sun is so hot!', [['🍦', 'Ice cream, please!', 'Can I have ice cream?', 'Can I have some ice cream, please?', 'Yum yum! Here you are!'], ['👒', 'My hat, please!', 'I need my hat, please.', 'I need my hat. Where is it?', 'Here is your hat!']]]],
-    th: ['making a sand castle', 'jumping over waves', 'finding shells', 'seeing a crab', 'putting on sunscreen', 'eating ice cream', 'playing with a beach ball', 'drying off with a towel'] },
-  { k: 'room', nm: '놀이방', who: 'rabbit', bye: 'You are a good friend! Bye bye!', t: [
-    ['🧱', 'Hi! I am playing with blocks!', [['🙌', "Let's play!", 'Can I play with you?', 'Can I play blocks with you, please?', "Yes! Let's play!"], ['❓', 'What is it?', 'What are you making?', 'Wow! What are you making with blocks?', 'I am making a big house!']]],
-    ['🚗', 'Look! I have a toy car!', [['☝️', 'My turn, please!', 'Can I have a turn?', 'Can I have a turn when you finish?', 'Sure! Your turn!'], ['🤝', "Let's share!", "Let's share the car!", 'We can share the car and play together!', 'Okay! We can share!']]],
-    ['😮', 'Oh no! I broke your tower!', [['🤗', "It's okay!", "It's okay. Don't worry!", "It's okay. We can build it again!", 'Thank you! You are so kind!'], ['😤', "I'm angry!", "I'm angry right now.", "I'm angry. Please be careful next time.", 'I am so sorry!']]],
-    ['🧺', "It's time to clean up!", [['🧹', "I'll help!", 'I can help you clean up!', 'I can put the blocks in the box!', 'Thank you! You are so nice!'], ['🔁', 'One more time!', 'Can we play one more time?', 'Can we play for one more minute?', 'Okay! One more time!']]]],
-    th: ['joining a game', 'taking turns', 'sharing a toy', 'saying sorry', 'building together', 'drawing together', 'feeling angry or sad', 'playing hide and seek', 'cleaning up toys'] },
-  { k: 'home', nm: '아침의 우리 집', who: 'cat', bye: 'Have a good day! Bye bye!', t: [
-    ['🌞', 'Time to wake up!', [['😃', 'Good morning!', "Good morning! I'm awake!", 'Good morning! I slept very well!', 'You look so happy!'], ['🛏️', 'Not yet!', 'Five more minutes, please!', 'I want to stay in bed, please.', 'Okay! Just a little more!']]],
-    ['👚', 'What do you want to wear?', [['👉', 'This one!', 'I want to wear this.', 'I want to wear this one today.', 'Good choice!'], ['🧦', 'Where are my socks?', "I can't find my socks.", 'Can you help me find my socks?', 'Here they are!']]],
-    ['🥣', "It's breakfast time!", [['🤤', "I'm hungry!", "I'm so hungry right now!", "I'm so hungry! What is for breakfast?", "Me too! Let's eat!"], ['🙌', 'Wash my hands!', 'I need to wash my hands.', 'I need to wash my hands first.', 'Good idea!']]],
-    ['🚪', 'Are you ready to go?', [['🎒', "I'm ready!", "I'm ready! Let's go outside!", "I'm ready to go! Here is my bag!", "Yay! Let's go!"], ['✋', 'Wait, please!', 'Please wait for me!', 'Please wait! I need my shoes!', 'Okay! I will wait!']]]],
-    th: ['waking up', 'washing hands and face', 'choosing clothes', 'putting on shoes', 'packing a bag', 'looking at the weather', 'breakfast', 'saying goodbye at the door'] },
-  { k: 'bed', nm: '잠자는 방', who: 'pig', bye: 'Good night! Sweet dreams!', t: [
-    ['🛁', "It's bath time!", [['🏃', "I'm coming!", "Okay! I'm coming now!", "I'm coming! I want lots of bubbles!", 'Splash! Splash!'], ['🦆', 'My duck, please!', 'Can I bring my duck?', 'Can I bring my duck to the bath?', 'Sure! Quack, quack!']]],
-    ['🪥', "Let's brush your teeth!", [['✅', 'All done!', "I'm finished! All done!", 'I brushed my teeth. All done!', 'Wow! Good job!'], ['😁', 'So clean!', 'My teeth are so clean!', 'Look! My teeth are so clean now!', 'Wow! So shiny!']]],
-    ['🧸', 'What do you want to do now?', [['📖', 'A story, please!', 'Can you read to me?', 'Can you read this book to me?', "Okay! Let's read!"], ['🎵', 'A song, please!', 'Can you sing a song?', 'Can you sing a song for me?', 'La la la!']]],
-    ['🌙', "It's time to sleep!", [['🤗', 'A hug, please!', 'Can I have a hug?', 'Can I have one more big hug?', 'Of course! Big hug!'], ['💡', 'Light on, please!', "I don't like the dark.", 'Can you leave the light on, please?', 'Okay! I am right here!']]]],
-    th: ['bath time bubbles', 'brushing teeth', 'choosing pajamas', 'asking for a story', 'asking for a song', 'being afraid of the dark', 'looking for a teddy bear', 'feeling sleepy'] }];
+  { k: "camp", nm: "캠핑", who: "bear", bye: "What a fun day! Good night!", x: [
+    { ko: "도와줘!", t: ["Help me!", "Help me, please!", "Can you help me, please?"], s: [
+      ["⛺", "The tent is so big!", "Sure! Let's do it together!"],
+      ["🎒", "Your bag is so heavy!", "Okay! I will carry it!"],
+      ["🔦", "Oh no! The light is off!", "Here! I turned it on!"],
+      ["👢", "Your boot is stuck!", "One, two, three! It's off!"],
+      ["🍳", "It's time to cook dinner!", "Sure! I will hold the pan!"]] },
+    { ko: "정말 예쁘다!", t: ["So pretty!", "It's so pretty!", "Wow! It's so pretty!"], s: [
+      ["✨", "Look up! So many stars!", "Yes! Twinkle, twinkle!"],
+      ["🌙", "Look! The big moon!", "Yes! Hello, moon!"],
+      ["🌼", "I found a yellow flower!", "Yes! It smells so good!"],
+      ["🦋", "Look! A butterfly!", "Yes! Fly, fly, butterfly!"],
+      ["🔥", "Look at the campfire!", "Yes! And it's so warm!"]] },
+    { ko: "추워!", t: ["I'm cold!", "I'm so cold!", "I'm cold. Can you hug me?"], s: [
+      ["🌬️", "Brr! The wind is blowing!", "Here is a warm blanket!"],
+      ["🌧️", "Oh no! It's raining!", "Come into the tent!"],
+      ["🧦", "Your socks are wet!", "Here are dry socks!"],
+      ["🌙", "The sun went down!", "Come near the fire!"],
+      ["🛌", "It's time to sleep!", "Here is a big bear hug!"]] }] },
+  { k: "park", nm: "놀이터", who: "rabbit", bye: "That was so fun! Bye bye!", x: [
+    { ko: "밀어 줘!", t: ["Push me!", "Push me, please!", "Can you push me, please?"], s: [
+      ["🛝", "You are on the swing!", "Here we go! Whee!"],
+      ["🚲", "You are on the bike!", "Okay! Hold on tight!"],
+      ["🚗", "You are in the toy car!", "Beep beep! Let's go!"],
+      ["🎠", "You are on the merry-go-round!", "Round and round we go!"],
+      ["🛴", "You are on the scooter!", "One, two, three! Zoom!"]] },
+    { ko: "나 좀 봐!", t: ["Look at me!", "Look at me! I did it!", "Look at me! I can do it!"], s: [
+      ["🦘", "Can you jump high?", "Wow! That was so high!"],
+      ["🐰", "Can you hop like a rabbit?", "Hop, hop, hop! Great!"],
+      ["🏃", "Can you run fast?", "Wow! You are so fast!"],
+      ["🦩", "Can you stand on one foot?", "Wow! You did not fall!"],
+      ["🧗", "Can you climb up?", "Wow! You are at the top!"]] },
+    { ko: "기다려 줘!", t: ["Wait for me!", "Please wait for me!", "Wait! Please wait for me!"], s: [
+      ["🛝", "I'm going to the slide!", "Okay! I will wait!"],
+      ["🫧", "I see bubbles! I'm going!", "Okay! Let's catch them together!"],
+      ["🐶", "A puppy! I want to see it!", "Okay! Let's go together!"],
+      ["🚲", "I'm riding my bike! Bye!", "Oops! I will stop here!"],
+      ["🏠", "It's time to go home!", "Okay! Hold my hand!"]] }] },
+  { k: "eat", nm: "식당", who: "pig", bye: "I am so full! Bye bye!", x: [
+    { ko: "더 주세요!", t: ["More, please!", "Some more, please!", "Can I have some more, please?"], s: [
+      ["🍜", "The noodles are all gone!", "Here are more noodles!"],
+      ["🥛", "Your milk is all gone!", "Here is more milk!"],
+      ["🍓", "The strawberries are all gone!", "Here are more strawberries!"],
+      ["🍚", "Your rice is all gone!", "Here is more rice!"],
+      ["🍕", "The pizza is all gone!", "Here is more pizza!"]] },
+    { ko: "고마워!", t: ["Thank you!", "Thank you so much!", "Thank you! You are so kind!"], s: [
+      ["🍝", "Here are your noodles!", "You're welcome! Yum yum!"],
+      ["🥄", "Here is your spoon!", "You're welcome! It's a clean one!"],
+      ["💧", "Here is your water!", "You're welcome! Drink slowly!"],
+      ["🧻", "Here is a napkin!", "You're welcome! Wipe, wipe!"],
+      ["🍰", "Here is a cake for you!", "You're welcome! Let's eat!"]] },
+    { ko: "너무 뜨거워!", t: ["It's hot!", "It's too hot!", "Be careful! It's too hot!"], s: [
+      ["🍲", "Here is some soup!", "Let's blow on it! Whoo!"],
+      ["🍵", "Here is some tea!", "Okay! Let's wait a little!"],
+      ["🍕", "The pizza is here!", "Okay! Let's make it cool!"],
+      ["🌽", "Do you want some corn?", "Okay! Not yet! Let's wait!"],
+      ["🥟", "Look! Yummy dumplings!", "Blow, blow! Now it's just right!"]] }] },
+  { k: "mart", nm: "마트", who: "bear", bye: "Shopping is fun! Bye bye!", x: [
+    { ko: "이거 좋아!", t: ["I like this!", "I like this one!", "I like this one so much!"], s: [
+      ["🍎", "Look! Red apples!", "Me too! Let's buy apples!"],
+      ["🧸", "Look! A teddy bear!", "Me too! It's so soft!"],
+      ["👕", "Look! A blue shirt!", "Me too! It looks good on you!"],
+      ["🍪", "Look! Cookies!", "Me too! Let's buy cookies!"],
+      ["🎈", "Look! A big balloon!", "Me too! It's so shiny!"]] },
+    { ko: "어디 있어?", t: ["Where is it?", "Where is it, bear?", "Excuse me! Where is it?"], s: [
+      ["🥛", "We need some milk!", "Here it is! Cold milk!"],
+      ["🍞", "We need some bread!", "Here it is! Soft bread!"],
+      ["🥚", "We need some eggs!", "Here they are! Be careful!"],
+      ["🍌", "We need some bananas!", "Here they are! Yellow bananas!"],
+      ["🧀", "We need some cheese!", "Here it is! Yummy cheese!"]] },
+    { ko: "무거워!", t: ["It's heavy!", "It's so heavy!", "It's too heavy! Help me!"], s: [
+      ["🍉", "Can you hold the watermelon?", "Let me help you!"],
+      ["🛍️", "Can you hold this bag?", "I will take one side!"],
+      ["🥔", "Can you hold the potatoes?", "Let's carry them together!"],
+      ["📦", "Can you hold this box?", "One, two, three! Lift!"],
+      ["🛒", "Can you push the cart?", "Let's push it together!"]] }] },
+  { k: "beach", nm: "바닷가", who: "penguin", bye: "I love the beach! Bye bye!", x: [
+    { ko: "가자!", t: ["Let's go!", "Let's go together!", "Come on! Let's go together!"], s: [
+      ["🌊", "The water is so blue!", "Yay! Splash, splash!"],
+      ["🏰", "I want to make a sand castle!", "Yay! Dig, dig, dig!"],
+      ["🐚", "I see shells over there!", "Yay! So many shells!"],
+      ["🏐", "I have a beach ball!", "Yay! Catch the ball!"],
+      ["🍦", "I see an ice cream truck!", "Yay! Yummy ice cream!"]] },
+    { ko: "무서워!", t: ["I'm scared!", "I'm so scared!", "I'm scared! Hold my hand!"], s: [
+      ["🌊", "Here comes a big wave!", "It's okay! I am here!"],
+      ["🦀", "A crab is coming!", "It's okay! It's a baby crab!"],
+      ["💨", "The wind is so strong!", "It's okay! I got you!"],
+      ["🐟", "Something is in the water!", "It's okay! It's a little fish!"],
+      ["⛈️", "Boom! That was thunder!", "It's okay! Let's go inside!"]] },
+    { ko: "찾았다!", t: ["I found it!", "Look! I found it!", "Yay! Look! I found it!"], s: [
+      ["🐚", "Where is the pink shell?", "Wow! Good job!"],
+      ["👒", "Where is my hat?", "Wow! That's my hat!"],
+      ["🦀", "Where is the little crab?", "Wow! Hello, little crab!"],
+      ["🪣", "Where is my bucket?", "Wow! Thank you so much!"],
+      ["🏐", "Where is the ball?", "Wow! Let's play again!"]] }] },
+  { k: "room", nm: "놀이방", who: "rabbit", bye: "You are a good friend! Bye bye!", x: [
+    { ko: "내 차례야!", t: ["My turn!", "My turn, please!", "Can I have a turn, please?"], s: [
+      ["🚗", "I have a toy car! Vroom!", "Here you go! Your turn!"],
+      ["🎨", "I am painting a rainbow!", "Here you go! Paint with me!"],
+      ["🥁", "I am playing the drum!", "Here you go! Boom, boom, boom!"],
+      ["🧩", "I am doing a puzzle!", "Here you go! Find the piece!"],
+      ["🫧", "I am blowing bubbles!", "Here you go! Blow, blow!"]] },
+    { ko: "미안해!", t: ["I'm sorry!", "I'm so sorry!", "I'm sorry! Are you okay?"], s: [
+      ["🧱", "Oh no! My tower fell down!", "It's okay! Let's build it again!"],
+      ["🎨", "Oh no! You stepped on my picture!", "It's okay! I can draw again!"],
+      ["🧸", "Hey! That's my teddy bear!", "It's okay! We can share!"],
+      ["💦", "Oops! The water spilled!", "It's okay! Let's clean it up!"],
+      ["🩹", "Ouch! You bumped my head!", "I'm okay now! Thank you!"]] },
+    { ko: "같이 놀자!", t: ["Let's play!", "Let's play together!", "Can I play with you, please?"], s: [
+      ["⚽", "I have a ball!", "Yes! Kick the ball!"],
+      ["🧱", "I have so many blocks!", "Yes! Let's make a house!"],
+      ["🎲", "I have a board game!", "Yes! You go first!"],
+      ["🙈", "I like hide and seek!", "Yes! You hide! One, two, three!"],
+      ["🪁", "I made a kite!", "Yes! Let's fly the kite!"]] }] },
+  { k: "home", nm: "아침의 우리 집", who: "cat", bye: "Have a good day! Bye bye!", x: [
+    { ko: "할 수 있어!", t: ["I can do it!", "I can do it myself!", "Don't worry! I can do it myself!"], s: [
+      ["🪥", "Can you brush your teeth?", "Wow! So clean!"],
+      ["👕", "Can you put on your shirt?", "Wow! You look great!"],
+      ["🧦", "Can you put on your socks?", "Wow! One, two! Good job!"],
+      ["👟", "Can you put on your shoes?", "Wow! Now you can run!"],
+      ["🎒", "Can you carry your bag?", "Wow! You are so strong!"]] },
+    { ko: "배고파!", t: ["I'm hungry!", "I'm so hungry!", "I'm so hungry! Let's eat!"], s: [
+      ["🥣", "It's breakfast time!", "Me too! Here is your bowl!"],
+      ["🍞", "I smell warm bread!", "Me too! Here is some bread!"],
+      ["🍌", "Look! A yellow banana!", "Me too! Let's share it!"],
+      ["🥞", "The pancakes are ready!", "Me too! Here is a big one!"],
+      ["😋", "I hear your tummy! Rumble, rumble!", "Me too! Let's eat something yummy!"]] },
+    { ko: "다 했어!", t: ["All done!", "I'm all done!", "Look! I'm all done!"], s: [
+      ["🧼", "Please wash your hands!", "Good job! So clean!"],
+      ["🥛", "Please drink your milk!", "Good job! You drank it all!"],
+      ["🪮", "Please comb your hair!", "Good job! So pretty!"],
+      ["🧦", "Please find your socks!", "Good job! There are two!"],
+      ["🎒", "Please pack your bag!", "Good job! Let's go!"]] }] },
+  { k: "bed", nm: "잠자는 방", who: "pig", bye: "Good night! Sweet dreams!", x: [
+    { ko: "한 번 더!", t: ["One more time!", "One more time, please!", "Can we do it one more time?"], s: [
+      ["📖", "The story is over!", "Okay! Let's read it again!"],
+      ["🎵", "The song is over!", "Okay! La la la!"],
+      ["🤗", "That was a big hug!", "Okay! Another big hug!"],
+      ["🫧", "The bubbles are all gone!", "Okay! Here are more bubbles!"],
+      ["🦆", "The duck went quack, quack!", "Okay! Quack, quack, quack!"]] },
+    { ko: "졸려!", t: ["I'm sleepy!", "I'm so sleepy!", "I'm so sleepy. Good night!"], s: [
+      ["🌙", "Look! The moon is up!", "Me too! Let's go to bed!"],
+      ["🥱", "Oh! A big yawn!", "Me too! Let's lie down!"],
+      ["🛏️", "Your bed is so soft!", "Me too! Close your eyes!"],
+      ["🧸", "Your teddy bear is sleeping!", "Me too! Shh! Be quiet!"],
+      ["💡", "I will turn off the light!", "Me too! Sweet dreams!"]] },
+    { ko: "잘 자!", t: ["Good night!", "Good night! Sleep well!", "Good night! See you tomorrow!"], s: [
+      ["🌙", "The moon is in the sky!", "The moon says good night!"],
+      ["⭐", "The stars are in the sky!", "The stars say good night!"],
+      ["🧸", "Teddy bear is in the bed!", "Teddy bear says good night!"],
+      ["🦉", "The owl is in the tree!", "The owl says good night!"],
+      ["🐷", "And I am in my bed!", "I say good night to you!"]] }] }];
+// 녹음 이름: en_x_ 표현, en_xs_ 천천히 말한 표현, en_q_ 동물의 말, en_r_ 동물의 대답, en_by_ 인사
+for (const d of DAY) { LINES['en_by_' + d.k] = d.bye; d.x.forEach((x, n) => { const id = d.k + n; x.t.forEach((t, l) => LINES['en_x_' + id + l] = LINES['en_xs_' + id + l] = t); x.s.forEach((s, i) => { LINES['en_q_' + id + i] = s[1]; LINES['en_r_' + id + i] = s[2] }) }) }
 
 // 장소 배경. i: 몇 번째 이야기인지 (캠핑은 낮에서 밤으로 바뀐다)
 const PLACE = (() => {
