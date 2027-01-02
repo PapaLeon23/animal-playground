@@ -80,7 +80,7 @@ const EN=['','one','two','three','four','five','six','seven','eight','nine','ten
 Object.assign(L,{i18:'엘리베이터 미션 놀이야! 층마다 숨어 있는 퀴즈를 풀어 보자!',en_i18:"Let's ride the elevator! Solve a quiz on every floor!",endg18:'딩동! 층마다 미션을 모두 해냈어! 정말 대단해!',en_end18:'Ding dong! You solved every quiz!',en_howmany:'How many friends are in the elevator now?',en_together:"Let's count together!",en_again:'Try again!',en_glow:'Press the shiny one!',
 m_cmp:'어느 쪽이 더 많을까? 더 많은 쪽을 눌러 봐!',en_m_cmp:'Which side has more?',m_cmpl:'어느 쪽이 더 적을까? 더 적은 쪽을 눌러 봐!',en_m_cmpl:'Which side has fewer?',
 m_gap:'숫자가 하나 빠졌어! 물음표에는 어떤 숫자가 들어갈까?',en_m_gap:'One number is missing! What is it?',m_big:'가장 큰 숫자를 찾아서 눌러 봐!',en_m_big:'Find the biggest number!',
-g_chk:'다 줬으면 초록 단추를 눌러 줘!',g_over:'앗, 너무 많아! 다시 하나씩 세면서 줘 볼까?',g_more:'조금 모자라! 더 주면 돼!',m_chk:'다 담았으면 초록 단추를 눌러 줘!',en_m_chk:'All done? Press the green button!'});
+endg23:'영어로 이야기를 나눴어! 목소리가 정말 멋졌어!',g_chk:'다 줬으면 초록 단추를 눌러 줘!',g_over:'앗, 너무 많아! 다시 하나씩 세면서 줘 볼까?',g_more:'조금 모자라! 더 주면 돼!',m_chk:'다 담았으면 초록 단추를 눌러 줘!',en_m_chk:'All done? Press the green button!'});
 for(let n=1;n<11;n++){const s=SHOPS[n-1],o=n>1;
  L['f_'+n]=`${SN(n)} 층!`;L['go_'+n]=`다음 미션은 ${SN(n)} 층이야! ${SN(n)} 층을 눌러 봐!`;L['m_a'+n]=`정답은 ${SN(n)}${'2459'.includes(n)?'였':'이었'}지? 정답이랑 똑같은 층으로 가 보자!`;
  L['m_s'+n]=`딩동! ${SN(n)} 층, ${s[0]}에 도착!`;L['m_c'+n]=s[2];if(o)L['m_o'+n]=`${few(n)} 개 주세요! 바구니에 담아 줘!`;
@@ -88,6 +88,15 @@ for(let n=1;n<11;n++){const s=SHOPS[n-1],o=n>1;
  L['en_m_s'+n]=`Ding dong! Floor ${EN[n]}, ${s[1]}!`;L['en_m_c'+n]=s[3];if(o)L['en_m_o'+n]=`${cap(EN[n])}, please! Put them in the basket!`;
  if(n<6){L['m_p'+n]=`${few(n)} 개를 더 놓았어! 이제 모두 몇 개일까?`;L['m_t'+n]=`${few(n)} 개가 팔렸어! 이제 몇 개 남았을까?`;L['en_m_p'+n]=`${cap(EN[n])} more! How many now?`;L['en_m_t'+n]=`${cap(EN[n])} sold! How many are left?`}
  if(n<10){L['en_on_n'+n]=`${cap(EN[n])} more get${o?'':'s'} on!`;L['en_off_n'+n]=`${cap(EN[n])} get${o?'':'s'} off!`}}
+// 말하기 놀이: 묻는 말(tk_), 따라 할 표현(mk_), 맞장구(tr_)
+Object.assign(L,Object.fromEntries(Object.entries({tk_pick:'Who do you want to talk to?',tk_say:'You can say...',tk_turn:'Your turn!',tk_close:'Almost! One more time!',tk_loud:'I want to hear your voice!',tk_try:'Say it with me!',
+tk_shop1:'Hello! Welcome to my shop!',tk_shop2:'What do you want?',tk_shop3:'How many do you want?',tk_shop4:'Here you are! This is for you!',tk_shop5:'Bye bye! Come again!',
+tk_hi1:'Hello, my friend!',tk_hi2:"What's your name?",tk_hi3:'How are you today?',tk_hi4:'What animal do you like?',tk_hi5:'I had so much fun! Bye bye!',
+tk_sn1:"I'm hungry! Are you hungry?",tk_sn2:'What do you want to eat?',tk_sn3:'Yum yum! Is it yummy?',tk_sn4:'Do you want more?',tk_sn5:'I am so full! Bye bye!',
+mk_hello:'Hello!',mk_thanks:'Thank you!',mk_bye:'Bye bye!',mk_name:'My name is...',mk_happy:"I'm happy!",mk_hungry:"I'm hungry!",mk_sleepy:"I'm sleepy!",mk_yes:'Yes!',mk_no:'No!',mk_yummy:'Yummy!',mk_more:'More, please!',mk_nomore:'No, thank you!',
+mk_cat:'I like cats!',mk_rabbit:'I like rabbits!',mk_bear:'I like bears!',mk_trex:'I like dinosaurs!',mk_penguin:'I like penguins!',mk_pig:'I like pigs!',
+tr_hello:'I am so happy to see you!',tr_item:'Okay! Good choice!',tr_num:'Okay! Let me count!',tr_thanks:"You're welcome!",tr_bye:'See you next time!',tr_name:'What a nice name! Nice to meet you!',tr_happy:'Yay! I am happy too!',tr_hungry:"Me too! Let's eat!",tr_sleepy:"Oh! Let's take a little nap!",tr_like:'I like them too!',tr_yes:"Me too! Let's eat!",tr_no:'Okay! Just one little bite!',tr_yummy:'Yay! I am so glad!',tr_more:'Here is some more!',tr_nomore:'Okay! You are full!'}).map(([k,v])=>['en_'+k,v])));
+for(const [k,v] of Object.entries({apple:'Apple',banana:'Banana',strawberry:'Strawberry',milk:'Milk',bread:'Bread',cake:'Cake',pizza:'Pizza',icecream:'Ice cream',ball:'Ball',car:'Car',hat:'Hat'}))L['en_mk_'+k]=v+', please!';
 for(const k in NAMES)L['en_w_'+k]=NAMES[k][0].toUpperCase()+NAMES[k].slice(1)+'!';
 for(const k in DOES)L['en_do_'+k]=DOES[k];
 COLORS.forEach(c=>{L['en_c_'+c]=c[0].toUpperCase()+c.slice(1)+'!';L['en_pop_'+c]=`Pop the ${c} balloon!`});

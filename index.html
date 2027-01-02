@@ -78,7 +78,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:900px){#top{flex-wrap:wrap}#top h1{flex:1 0 55%;font-size:25px}#top .rnd{width:46px;height:46px}#gear,#full{order:1}#tabs{order:2;flex:1 0 100%}#tabs button{white-space:nowrap}@media(max-width:520px){#tabs button{font-size:16px}}#tabs button{flex:1;padding:7px}}
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><button id="ct" aria-label="꼴레리나 티쳐"></button><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo">목소리: elevenlabs.io (1월 2일 2판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><button id="ct" aria-label="꼴레리나 티쳐"></button><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo">목소리: elevenlabs.io (1월 2일 3판)</small></main>
 <main id="home" hidden><div id="top"><button id="tc1" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="tb" hidden></p><h1>동물 친구 놀이터</h1><div id="tabs"><button aria-pressed="true">숫자 놀이</button><button aria-pressed="false">영어 놀이</button><button aria-pressed="false">파닉스</button><button aria-pressed="false">생각 놀이</button></div><button class="rnd" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.300 2h3.400l.6 2.700 1.900.8 2.300-1.500 2.400 2.400-1.500 2.300.8 1.900 2.700.6v3.400l-2.700.6-.8 1.900 1.500 2.300-2.400 2.400-2.300-1.500-1.900.8-.6 2.700h-3.400l-.6-2.700-1.900-.8-2.300 1.500-2.400-2.400 1.500-2.300-.8-1.900L1 13.700v-3.400l2.700-.6.8-1.900L3 5.500l2.400-2.400 2.300 1.500 1.900-.8z" fill="#3a2348" transform="translate(0 .2)"/><circle cx="12" cy="12.200" r="3.600" fill="#fff"/></svg></button><button class="rnd" id="full" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fic" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div id="doors"></div><p id="note" aria-live="polite">보호자님, 소리를 켜 주세요. 목소리는 AI 음성(elevenlabs.io, Supertonic 3)이에요.</p></main>
 
 <style>
@@ -195,6 +195,13 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 .mcb i{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,#c3cde2,#eef2fb);border:2px solid #7e8aa8;box-sizing:border-box;transition:transform .35s}.mcb i:first-of-type{left:0;transform:scaleX(.08);transform-origin:0 0}.mcb i:last-of-type{right:0;transform:scaleX(.08);transform-origin:100% 0}.mcb.shut i{transform:none}
 .mgr{position:absolute;left:-60%;right:-60%;bottom:-30px;height:32px;background:#6fb64c;border-radius:50%/100% 100% 0 0;z-index:-1}.mis.col .mgr{display:none}
 .mf.done>span{opacity:.45;filter:grayscale(.8)}.mf.done{background:#d9d6de}.mis .fb:disabled{background:#8d97ad;color:#c9d0de;box-shadow:none;opacity:1}
+/* 영어로 말하기 */
+.tlk{display:flex;align-items:center;justify-content:space-evenly;width:100%;height:100%;gap:12px}.tlk.col{flex-direction:column}.tw{position:relative;flex:none;width:var(--p);padding-top:64px}.tw>.pal{width:100%;display:block;height:calc(var(--p)*1.18)}.tbb{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:8px 16px;font-size:clamp(18px,2.400vw,27px);line-height:1.2;text-align:center;width:max-content;max-width:min(150%,92vw);z-index:3}
+.tgo{position:absolute;right:-8%;bottom:0;display:flex;z-index:2}.tgo span{width:calc(var(--p)*.34);height:calc(var(--p)*.34);margin-left:-8%}.tgo svg,.tcs svg{width:100%;height:100%;display:block}
+.tcs{display:flex;gap:20px;justify-content:center;flex:none}.tcs button{width:var(--z);height:calc(var(--z)*1.22);background:#fff;border:6px solid #fff;border-radius:36px;box-shadow:0 9px 0 #0002;padding:0;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:4px;min-width:0;transition:opacity .3s,transform .2s}.tcs button>svg,.tcs .tn{flex:none;width:calc(var(--z)*.88);height:calc(var(--z)*.88)}.tcs small{font:400 clamp(14px,min(calc(var(--z)*.125),calc(var(--z)*1.7/var(--n))),34px)/1.15 Andika,sans-serif;white-space:nowrap}.tn{display:grid;place-items:center;font-weight:400;font-size:calc(var(--z)*.66);line-height:1;color:var(--blue)}.tcs .say1{border-color:var(--sun);transform:scale(1.05)}
+.mic{--v:0;--m:clamp(76px,12vh,104px);width:var(--m);height:var(--m);flex:none;align-self:center;border-radius:50%;background:#9aa5c0;display:grid;place-items:center;position:relative;transition:background .2s}.mic svg{width:58%;position:relative}.mic::before{content:"";position:absolute;inset:0;border-radius:50%;background:#3bab4b;opacity:0;transform:scale(calc(1 + var(--v)*.7));transition:transform .08s}.mic.live{background:#3bab4b}.mic.live::before{opacity:.35}.mic.think{background:var(--sun)}
+.tks{display:flex;gap:3vw;align-items:center;justify-content:center;width:100%;height:100%}.tks button{position:relative;width:min(29%,46vh);background:#fffc;border:6px solid #fff;border-radius:40px;padding:10px 6px;box-shadow:0 9px 0 #0002}.tks span .pal{width:86%;display:block;margin:auto}.tks i{position:absolute;right:-3%;bottom:-3%;width:42%;aspect-ratio:1}.tks i svg{width:100%;height:100%}
+.mk2{display:flex;align-items:center;justify-content:center;gap:3vw;width:min(980px,96%);height:100%;margin:auto}.mk2>div:last-child{background:#fff;border:5px solid var(--ink);border-radius:30px;padding:20px 26px}.mk2 h2{margin:0 0 8px;font-weight:400;font-size:clamp(23px,3vw,34px)}.mk2 p{margin:0;font-size:clamp(17px,2vw,22px);line-height:1.5}.mk2 p b{font-weight:400;color:#1c6a37}.mkb{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 8px}.mkb .big{font-size:23px;padding:12px 26px}.mkb .big:not(.a){background:#f1e8d6}.mkp{flex:0 1 220px;min-width:0}.mkp .pal{width:100%}@media(max-width:620px){.mkp{display:none}}
 /* 도착한 층 */
 .room{position:relative;width:100%;height:100%;border:6px solid var(--ink);border-radius:30px;box-sizing:border-box;overflow:hidden;background:linear-gradient(var(--w) 82%,#fff6dc 82% 83.5%,#d09a58 83.5%)}
 .rsg{position:absolute;right:2%;width:var(--ew);bottom:calc(10% + var(--eh) + 12px);display:flex;align-items:center;justify-content:center;gap:.25em;z-index:3;font-size:var(--sf);line-height:1.1;background:#fff;border:4px solid var(--ink);border-radius:16px;box-sizing:border-box;padding:.28em .3em}.rsg b{background:var(--sun);border-radius:.4em;padding:.12em .42em;font-weight:400;font-size:1.2em}.rsg span{white-space:nowrap}
@@ -284,19 +291,19 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 <div id="tell" hidden><div class="star"></div><p></p></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><form id="gform"><h2 id="gt">보호자 확인</h2><div id="mul" style="display:block"></div><input id="ans" type="text" inputmode="numeric" autocomplete="off" aria-label="곱셈 답"><p id="gmsg" aria-live="polite"></p><div><button type="button" id="gno">닫기</button><button type="submit">열기</button></div></form></div>
 
-<script src="js/lines.js?v=6d7609af"></script>
+<script src="js/lines.js?v=32da7222"></script>
 <script>{
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),H=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- 설정 ---------- */
-const BASE={lv:0,auto:true,en:1,len:5,rate:1,vol:100,sfx:true,lift:'ko',th:1,hide:[],limit:'off',mins:20,plays:5},CFG={...BASE};
+const BASE={lv:0,auto:true,en:1,len:5,rate:1,vol:100,sfx:true,lift:'ko',th:1,mic:true,hide:[],limit:'off',mins:20,plays:5},CFG={...BASE};
 try{const o=localStorage.getItem('animal-lv');if(o)CFG.lv=Math.min(2,o|0);Object.assign(CFG,JSON.parse(localStorage.getItem('animal-cfg')||'{}'))}catch{}
 const X={lv:0,en:1,th:1,half:null};
 const keep=()=>{try{localStorage.setItem('animal-cfg',JSON.stringify(CFG))}catch{}};
 // 한 판이 3문제든 10문제든 쉬운 것에서 어려운 것으로 (0~4)
-const st=()=>{const s=Math.min(4,CFG.len===10?qi>>1:CFG.len===3?qi*2:qi);return X.half==null?s:(s>>1)+X.half*2},total=()=>game===16?Math.min(5,CFG.len):CFG.len,isEn=()=>game===18?CFG.lift==='en':game>6&&game<19;
+const st=()=>{const s=Math.min(4,CFG.len===10?qi>>1:CFG.len===3?qi*2:qi);return X.half==null?s:(s>>1)+X.half*2},total=()=>game===23?5:game===16?Math.min(5,CFG.len):CFG.len,isEn=()=>game===18?CFG.lift==='en':game===23||game>6&&game<19;
 
 /* ---------- 동물 그림 ---------- */
 // m: 몸색, l: 선색, b: 배색, p: 손바닥색, h: 머리
@@ -428,7 +435,7 @@ let ac,T=0,cur;const raw={},buf={};
 const ctx=()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
 // 대사 묶음: 기본, 식, 영어
 const pack={},file=k=>k.startsWith('en_')?'voice-en':/^(add|sub)\d/.test(k)?'voice-eq':/^(f|go|m)_/.test(k)?'voice-lift':'voice';
-const VV='6d7609af';/* 음성을 바꿀 때마다 바뀌는 번호: 예전 파일이 기기에 남아 있어도 새로 받는다 */
+const VV='32da7222';/* 음성을 바꿀 때마다 바뀌는 번호: 예전 파일이 기기에 남아 있어도 새로 받는다 */
 const load=f=>pack[f]??=fetch('voice/'+f+'.json?v='+VV,{cache:'no-cache'}).then(r=>r.ok?r:fetch('voice/'+f+'.json',{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>raw[x.k]=x.d)}).catch(e=>{delete pack[f];throw e});
 const get=async k=>{await load(file(k));return Uint8Array.from(atob(raw[k]),c=>c.charCodeAt(0)).buffer};
 // 높낮이는 그대로 두고 빠르기만 바꾸기 (WSOLA)
@@ -463,7 +470,7 @@ const bags={},bag=(k,n)=>{if(!bags[k]?.length){const l=bags[k+'L'];bags[k]=mix([
 const anim=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const show=i=>['cover','home','play','end','set','bye'].forEach(x=>$(x).hidden=x!==i);
 const dots=()=>{$('dots').innerHTML=[...Array(total()).keys()].map(i=>`<svg class="${i<qi?'on':''}" viewBox="0 0 100 100">${SH[3]}</svg>`).join('');$('dots').setAttribute('aria-label',`${total()}문제 중 ${qi}개 완료`)};
-function home(){leave();lock=false;if(over())return bye();show('home');say('t_hi'+bag('hi',2))}
+function home(){leave();micOff();lock=false;if(over())return bye();show('home');say('t_hi'+bag('hi',2))}
 function start(g,i=0){if(over()&&!U.cd)return bye();game=g;qi=i;slip=0;used=[];fresh1=!i;aim(g);next()}
 // n번째 대사가 공통 대사(all개)를 넘으면 티쳐 이름이 들어간 대사
 const pickT=(g,n,all)=>n<all?g+n:'t_'+g+(n-all);
@@ -495,7 +502,7 @@ const tag=(e,n)=>{e.querySelector('.tag')?.remove();e.insertAdjacentHTML('before
    놀이마다 1~6단계. 한 판이 끝날 때 처음에 바로 맞힌 비율, 도움받은 횟수, 걸린 시간으로 올리고 내린다 */
 const KID={id:'',name:'',nd:false,g:{},r:0,q:[],au:null,sv:0,wait:0};try{Object.assign(KID,JSON.parse(localStorage.getItem('animal-kid')||'{}'))}catch{}
 const saveK=()=>{try{localStorage.setItem('animal-kid',JSON.stringify(KID))}catch{}};
-const KEY=g=>g<6||g===18?'lv':g<17?'en':'th',FREE=[15,16],uuid=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const KEY=g=>g<6||g===18?'lv':g<17?'en':'th',FREE=[15,16,23],uuid=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const step=g=>KID.g[g]?.s??CFG[KEY(g)]*2;let rec=null;
 function aim(g){Object.assign(X,{lv:CFG.lv,en:CFG.en,th:CFG.th,half:null});if(CFG.auto&&!FREE.includes(g)){const s=step(g);X[KEY(g)]=s>>1;X.half=s&1}rec={n:0,ok:0,help:0,t:Date.now()}}
 const note1=m=>{if(rec){rec.n++;if(!m)rec.ok++;if(m>1)rec.help++}};
@@ -562,7 +569,7 @@ async function limitNews(){
   }
   if(!k)return true;show('play');dots();host();$('stage').innerHTML=$('picks').innerHTML='';$('eq').hidden=true;return await tell(k)&&same();
 }
-function bye(){
+function bye(){micOff();
   hush();lock=true;$('tell').hidden=true;show('bye');const k=pickT('bye',bag('bye',7),5),three=mix([...K,'dino']).slice(0,3);if(!three.includes('dino')&&R(0,1))three[1]='dino';
   $('bye').querySelector('h1').textContent=LINES[k];$('bt').innerHTML=tch();$('bt').classList.add('wand');$('bg').innerHTML=three.map(x=>`<div>${pal(x).replace('class="pal','class="pal loop wave')}</div>`).join('');beep(784,659,523);say(k);$('bg').onclick=()=>{ctx();say(k)};
 }
@@ -880,6 +887,89 @@ function dress(){
   onRe(()=>[s]);hint=()=>say(s);ask=[s];say(...(qi?[]:['i16']),s);
 }
 
+/* ---------- 말하기 놀이: 동물이 묻고, 아이가 영어로 대답한다 ----------
+   아이 목소리는 speech/worker.js가 기기 안에서만 알아듣는다. 보내거나 저장하지 않는다 */
+const MIC={st:null,nd:null,cb:null,mode:null,w:null,rdy:null,p:0,id:0};
+const ear=()=>MIC.rdy??=new Promise((y,n)=>{const w=MIC.w=new Worker('speech/worker.js');w.onmessage=e=>{const m=e.data;if(m.t==='load'){MIC.p=m.p;const b=$('mp');if(b)b.textContent=`귀를 준비하는 중이에요… ${m.p}%`}else if(m.t==='ready')y();else if(m.t==='fail'&&!m.id)n(Error(m.m));else MIC.got?.(m)};w.onerror=()=>n(Error('worker'));w.postMessage({t:'init'})}).catch(e=>{MIC.rdy=null;MIC.w?.terminate();throw e});
+async function micOn(){
+  if(MIC.st?.getAudioTracks()[0]?.readyState==='live')return;micOff();ctx();
+  const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+  if(!MIC.mod){const u=URL.createObjectURL(new Blob(['registerProcessor("rec",class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(1024);this.n=0}process(i){const x=i[0][0];if(x)for(let k=0;k<x.length;k++){this.b[this.n++]=x[k];if(this.n===1024){this.port.postMessage(this.b.slice());this.n=0}}return true}})'],{type:'text/javascript'}));MIC.mod=ac.audioWorklet.addModule(u)}
+  await MIC.mod;MIC.st=st;MIC.src=ac.createMediaStreamSource(st);MIC.nd=new AudioWorkletNode(ac,'rec');MIC.nd.port.onmessage=e=>MIC.cb?.(e.data);MIC.src.connect(MIC.nd);const z=ac.createGain();z.gain.value=0;MIC.nd.connect(z).connect(ac.destination)}
+function micOff(){MIC.stop?.({t:'off'});MIC.cb=null;if(!MIC.st)return;MIC.st.getTracks().forEach(t=>t.stop());try{MIC.src.disconnect();MIC.nd.disconnect()}catch{}MIC.st=MIC.nd=null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}}
+async function to16(x,sr){if(sr===16000)return x;const n=Math.ceil(x.length*16000/sr),o=new OfflineAudioContext(1,n,16000),b=o.createBuffer(1,x.length,sr),s=o.createBufferSource();b.copyToChannel(x,0);s.buffer=b;s.connect(o.destination);s.start();return(await o.startRendering()).getChannelData(0)}
+// 말이 시작되고 끝날 때까지 듣는다. 결과: heard(알아들음) quiet(조용함) tap(그림 누름) again(다시 듣기) off(그만둠)
+const listen=opts=>new Promise(async done=>{
+  let over1=false;const ui=$('picks').firstElementChild,end=r=>{if(over1)return;over1=true;MIC.cb=MIC.stop=null;ui?.classList.remove('live');done(r)};MIC.stop=end;
+  if(!MIC.mode)return;try{await micOn()}catch{return end({t:'nomic'})}if(over1)return;
+  ui?.classList.add('live');const sr=ac.sampleRate,buf=[];let fl=.004,on=0,quiet=0,len=0,at=0,all=0,peak=0;
+  MIC.cb=x=>{let s=0;for(const v of x)s+=v*v;const r=Math.sqrt(s/x.length),d=x.length/sr;all+=d;ui?.style.setProperty('--v',Math.min(1,r*9).toFixed(2));
+    const loud=r>Math.max(.009,fl*3);if(!on&&!loud)fl=fl*.9+r*.1;buf.push(x);len+=x.length;
+    if(!on){at=loud?at+d:0;if(at>.07){on=1;quiet=0;all=0}else if(len>sr*.45)len-=buf.shift().length;if(!on&&all>7)end({t:'quiet'});return}
+    peak=Math.max(peak,r);quiet=r<Math.max(.008,fl*2.2,peak*.12)?quiet+d:0;if(quiet<.75&&all<5)return;
+    MIC.cb=null;ui?.classList.remove('live');ui?.classList.add('think');
+    (async()=>{const a=new Float32Array(len);let o=0;for(const b of buf){a.set(b,o);o+=b.length}
+      if(!opts)return end({t:'heard',sure:true});let g=0;for(const v of a)g=Math.max(g,Math.abs(v));if(g>0)for(let i=0;i<a.length;i++)a[i]*=.7/g;
+      const x16=await to16(a,sr),y=new Float32Array(x16.length+4800);y.set(x16,1600);const id=++MIC.id;
+      MIC.got=m=>{if(m.id===id)end(m.t==='heard'?m.empty?{t:'quiet'}:{t:'heard',k:m.k,sure:m.sure}:{t:'nomic'})};MIC.w.postMessage({t:'hear',id,x:y,opts},[y.buffer])})().catch(()=>end({t:'nomic'})).finally(()=>ui?.classList.remove('think'))}});
+const mfc=(m,e='<circle cx="36" cy="42" r="6"/><circle cx="64" cy="42" r="6"/>')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="#ffd447" stroke="#c98a00" stroke-width="3"/><g fill="#3a2348">${e}</g>${m}</svg>`,sln=(d,c='#3a2348',w=5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const hand=`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ffd0a8" stroke="#a8673a" stroke-width="3" stroke-linejoin="round"><path d="M32 58V28a6 6 0 0 1 12 0v-9a6 6 0 0 1 12 0v9a6 6 0 0 1 12 0v10a6 6 0 0 1 12 0v24q0 28-26 28-16 0-24-14L17 56a7 7 0 0 1 12-7z"/></g>${sln('M14 30q-6 6-5 14M88 18q6 6 6 14','#2f7de1',4)}</svg>`;
+const TP={hello:hand,bye:hand,thanks:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 86C10 58 8 36 22 24q16-12 28 8 12-20 28-8c14 12 12 34-28 62z" fill="#f2513a" stroke="#a82c18" stroke-width="3"/></svg>',
+  happy:mfc(sln('M30 60q20 22 40 0')),hungry:mfc('<ellipse cx="50" cy="68" rx="12" ry="9" fill="#a82c18"/><path d="M62 70q8 14 0 18-7-5 0-18" fill="#6ec3ef"/>'),sleepy:mfc(sln('M42 68q8 5 16 0')+'<text x="74" y="26" font-size="24" fill="#2f7de1">z</text>',sln('M28 44q8 6 16 0M56 44q8 6 16 0')),
+  yes:`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="none" stroke="#3bab4b" stroke-width="14"/></svg>`,no:`<svg viewBox="0 0 100 100" aria-hidden="true">${sln('M22 22l56 56M78 22L22 78','#e5352b',14)}</svg>`,yummy:mfc(sln('M28 58q22 24 44 0')+'<path d="M52 69q3 16 13 14 8-4 3-17z" fill="#f2738a"/>',sln('M28 42q8-8 16 0M56 42q8-8 16 0')),
+  name:`<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="24" width="80" height="56" rx="10" fill="#fff" stroke="#2f7de1" stroke-width="5"/><path d="M10 40V34a10 10 0 0 1 10-10h60a10 10 0 0 1 10 10v6z" fill="#2f7de1"/>${sln('M26 60h48','#3a2348',6)}</svg>`,nomore:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="54" rx="42" ry="28" fill="#fff" stroke="#9fb6cc" stroke-width="4"/><ellipse cx="50" cy="54" rx="25" ry="15" fill="#eaf3fb"/></svg>'};
+const IT1=['apple','banana','strawberry','milk','bread','ball','car','hat'],IT2=['apple','banana','strawberry','bread','cake','pizza','icecream'],AN=['cat','rabbit','bear','trex','penguin','pig'];
+// 상황마다 다섯 번 주고받는다: [묻는 말, 대답 후보, 맞장구]
+const TK=[{who:'bear',nm:'가게 놀이',ic:'apple',t:[['shop1',()=>['hello'],()=>'hello'],['shop2',()=>mix(IT1).slice(0,3),()=>'item'],['shop3',()=>['n1','n2','n3'],()=>'num'],['shop4',()=>['thanks'],()=>'thanks'],['shop5',()=>['bye'],()=>'bye']]},
+  {who:'rabbit',nm:'인사하기',ic:'hello',t:[['hi1',()=>['hello'],()=>'hello'],['hi2',()=>['name'],()=>'name'],['hi3',()=>['happy','hungry','sleepy'],k=>k],['hi4',()=>mix(AN).slice(0,3),()=>'like'],['hi5',()=>['bye'],()=>'bye']]},
+  {who:'pig',nm:'간식 고르기',ic:'cake',t:[['sn1',()=>['yes','no'],k=>k],['sn2',()=>mix(IT2).slice(0,3),()=>'item'],['sn3',()=>['yummy'],()=>'yummy'],['sn4',()=>['more','nomore'],k=>k],['sn5',()=>['bye'],()=>'bye']]}];
+let TS={s:-1};
+const tpic=k=>TP[k]||(/^n\d$/.test(k)?`<b class="tn">${k[1]}</b>`:k==='more'?pic(TS.it||'cake'):pic(k)),tkey=k=>/^n\d$/.test(k)?'en_num_'+k[1]:'en_mk_'+k;
+function chat(){
+  const g=game,i0=qi,here=()=>g===game&&qi===i0&&!$('play').hidden;lock=true;
+  const micB=()=>{$('picks').innerHTML=MIC.mode?'<div class="mic" role="status" aria-label="마이크"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="36" y="12" width="28" height="48" rx="14" fill="#fff"/><path d="M24 46a26 26 0 0 0 52 0M50 72v14M34 88h32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>':'';fit()};
+  if(CFG.mic===false)MIC.mode=false;
+  if(MIC.mode===null)return consent();
+  if(!qi||TS.s<0)return choose();
+  turn();
+  // 처음 한 번: 보호자에게 마이크를 묻는다
+  function consent(){
+    const t=H(`<div class="mk2"><div class="mkp">${pal('bear')}</div><div><h2>영어로 말해 보는 놀이예요</h2><p>마이크를 켜면 아이 목소리를 <b>이 기기 안에서만</b> 알아들어요. 어디로도 보내지 않고 저장하지도 않아요. 처음에는 60MB쯤 받아야 해서 와이파이를 추천해요.</p><div class="mkb"><button class="big a" id="my">마이크 켜기</button><button class="big" id="mn">그림 눌러서 하기</button></div><p id="mp" aria-live="polite"></p></div></div>`);$('stage').append(t);
+    t.querySelector('#mn').onclick=()=>{MIC.mode=false;$('stage').innerHTML='';chat()};
+    t.querySelector('#my').onclick=async e=>{e.target.disabled=true;const m=$('mp');
+      if(!navigator.mediaDevices?.getUserMedia){m.textContent='여기서는 마이크를 쓸 수 없어요. 깃허브 주소를 사파리에서 열어 주세요. 지금은 그림을 눌러서 할 수 있어요.';return}
+      try{await micOn()}catch{if(here())m.textContent='마이크가 허용되지 않았어요. 사파리 주소창의 설정에서 마이크를 허용하거나, 그림을 눌러서 해 주세요.';e.target.disabled=false;return}
+      try{m.textContent='귀를 준비하는 중이에요…';await ear()}catch{micOff();if(here()){m.textContent='말을 알아듣는 파일을 받지 못했어요. 인터넷을 확인하거나, 그림을 눌러서 해 주세요.';e.target.disabled=false}return}
+      if(!here())return micOff();MIC.mode=true;$('stage').innerHTML='';chat()}}
+  function choose(){
+    const t=H(`<div class="tks">${TK.map((s,i)=>`<button data-s="${i}" aria-label="${s.nm}"><span>${pal(s.who)}</span><i>${tpic(s.ic)}</i></button>`).join('')}</div>`);$('stage').append(t);ask=['en_tk_pick'];lock=false;say('en_tk_pick');
+    t.onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;hush();beep(523,784);TS={s:+b.dataset.s,it:'',n:1};$('stage').innerHTML='';turn()}}
+  async function turn(){
+    const S=TK[TS.s],[q0,f,re]=S.t[qi],op=f(),any=op[0]==='name',Q='en_tk_'+q0;let tg=null,bad=0,qt=0;
+    const t=H(`<div class="tlk"><div class="tw">${pal(S.who)}<p class="tbb">${LINES[Q]}</p><div class="tgo">${TS.it?`<span>${tpic(TS.it)}</span>`.repeat(TS.n):''}</div></div><div class="tcs">${op.map(k=>`<button data-k="${k}">${tpic(k)}<small style="--n:${LINES[tkey(k)].length}">${LINES[tkey(k)]}</small></button>`).join('')}</div></div>`);
+    $('stage').innerHTML='';$('stage').append(t);const who=t.querySelector('.tw'),cs=[...t.querySelectorAll('.tcs button')],cd=k=>cs.find(c=>c.dataset.k===k);
+    fit=()=>{const [w,h]=box(),col=w<h*1.1,n=cs.length,W=col?w*.96:w*.62,H0=col?h*.5:h*.94,z=Math.floor(Math.min((W-20*(n-1))/n,H0/1.24,330));t.classList.toggle('col',col);vars(t,{z:z+'px',p:Math.floor(col?Math.min(h*.36,w*.5):Math.min(w*.3,h*.68))+'px'})};micB();
+    const model=k=>[()=>{const c=cd(k);anim(c,'in');c.classList.add('say1');setTimeout(()=>c.classList.remove('say1'),1300)},tkey(k),150],models=()=>op.flatMap(model);
+    t.onclick=e=>{const c=e.target.closest('.tcs button');if(c&&MIC.stop){beep(587);MIC.stop({t:'tap',k:c.dataset.k})}};
+    act(who,'wave');const first=[Q,...(qi<2||op.length>1?['en_tk_say']:[]),...models()];await say(...first);
+    while(here()){
+      await say(bad||qt?50:MIC.mode?'en_tk_turn':50);if(!here())return;if(MIC.mode)beep(880);await wait(140);if(!here())return;
+      const r=await listen(any?null:tg&&bad>1?null:op);if(!here())return;let k=null;
+      if(r.t==='off')return;
+      if(r.t==='nomic'){MIC.mode=false;micB();await say('en_tk_try',...models());continue}
+      if(r.t==='again'){await say(...first);continue}
+      if(r.t==='tap'){tg=r.k;if(!MIC.mode||qt>1)k=r.k;else{await say(...model(tg));continue}}
+      if(r.t==='heard'){if(any)k=op[0];else if(!r.k)k=tg;else if(r.sure||r.k===tg&&bad)k=r.k;else{bad++;miss++;act(who,'shy');tg=r.k;
+          if(bad>1){cd(tg).classList.add('hint');await say('en_tk_try',...model(tg))}else await say('en_tk_close',...model(tg));continue}}
+      if(r.t==='quiet'){qt++;if(qt<3){if(qt>1)cs.forEach(c=>c.classList.add('hint'));await say(qt>1?'en_tk_try':'en_tk_loud',...(tg?model(tg):models()));continue}k=tg||op[0]}
+      if(!k)continue;
+      // 알아들었다: 대화가 이어진다
+      if(re(k)==='item')TS.it=k,TS.n=1;if(re(k)==='num')TS.n=+k[1];const c=cd(k);cs.forEach(x=>{x.classList.remove('hint');x.style.opacity=x===c?1:.25});c.classList.add('ok');
+      t.querySelector('.tgo').innerHTML=TS.it?`<span class="in">${tpic(TS.it)}</span>`.repeat(TS.n):'';joy=re(k)==='bye'?'wave':['yummy','more'].includes(k)?'eat':'cheer';
+      return right(c,'en_tr_'+re(k))}}
+}
+
 /* ---------- 엘리베이터 미션: 층마다 퀴즈를 풀고 다음 층으로 이동한다 ---------- */
 // 층마다 가게가 다르다. it: 진열할 그림, live: 동물이라 사고팔지 않는다
 const SHOP=[{w:'#ffe0b8',it:['gift','ring']},{w:'#ffd0de',it:['apple','strawberry','banana']},{w:'#ffe9a8',it:['bread','cake','pizza']},{w:'#c9e8ff',it:['ball','car','train']},{w:'#d9f2b4',it:['trex','triceratops','stegosaurus'],live:1},{w:'#e3d5ff',it:['hat','sock']},{w:'#ffd9e8',it:['icecream','milk']},{w:'#a9dcf5',it:['fish','turtle','duck'],live:1},{w:'#ffe0b8',it:['bal','bal2']},{w:'#b9b6ee',it:['star','moon','rocket']}];
@@ -1054,8 +1144,9 @@ const G=[[bus,'bear','버스 타기','#f2513a',`<path d="M22 8h104q14 2 16 26v12
 [scale,'pig','시소 추리','#c46a00','<path d="M14 24L146 40" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M80 34l16 24H64z" fill="#ffc928"/><circle cx="34" cy="14" r="11" fill="#fff"/><circle cx="126" cy="20" r="17" fill="#fff"/>'],
 [odd,'cat','다른 하나','#0e7f93',[24,61,98].map(x=>`<circle cx="${x}" cy="30" r="15" fill="#fff"/>`).join('')+'<rect x="122" y="15" width="30" height="30" rx="5" fill="#ffc928"/>'],
 [rule,'rabbit','규칙 찾기','#8a56d6','<circle cx="22" cy="30" r="15" fill="#ffc928"/><path d="M62 14l17 31H45z" fill="#fff"/><circle cx="102" cy="30" r="15" fill="#ff9fc0"/><text x="140" y="46" text-anchor="middle" font-size="44" fill="#fff">?</text>'],
-[clue,'dino','누가 그랬을까','#b5382a',im('hat',14)+'<circle cx="112" cy="26" r="17" fill="none" stroke="#fff" stroke-width="7"/><path d="M125 39l14 15" stroke="#fff" stroke-width="9" stroke-linecap="round"/>']];
-G.forEach((d,i)=>d[5]=[6,17].includes(i)?-1:i>18?3:i<7||i===18?0:i<11?2:1);const ORDER=[0,1,2,3,18,4,5,11,12,13,14,15,16,7,8,9,10,19,20,21,22];
+[clue,'dino','누가 그랬을까','#b5382a',im('hat',14)+'<circle cx="112" cy="26" r="17" fill="none" stroke="#fff" stroke-width="7"/><path d="M125 39l14 15" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'],
+[chat,'bear','영어로 말하기','#b5382a','<path d="M22 6h84a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H58L40 58V48H22a12 12 0 0 1-12-12V18A12 12 0 0 1 22 6z" fill="#fff"/><text x="64" y="37" text-anchor="middle" font-size="27" fill="#b5382a">Hello!</text><rect x="130" y="8" width="18" height="28" rx="9" fill="#ffc928"/><path d="M124 28a15 15 0 0 0 30 0M139 43v11" fill="none" stroke="#ffc928" stroke-width="5" stroke-linecap="round"/>']];
+G.forEach((d,i)=>d[5]=[6,17].includes(i)?-1:i===23?1:i>18?3:i<7||i===18?0:i<11?2:1);const ORDER=[0,1,2,3,18,4,5,23,11,12,13,14,15,16,7,8,9,10,19,20,21,22];
 const card=(w,svg,t)=>`${w?`<span class="who">${pal(w)}</span>`:''}<span class="card"><svg viewBox="0 0 160 60" aria-hidden="true">${svg}</svg>${t}</span>`;
 function doors(){
   const L=ORDER.filter(i=>G[i][5]===tab&&!CFG.hide.includes(i)),n=L.length;$('doors').className=n<5?'four':n<7?'six':'';
@@ -1073,6 +1164,7 @@ const SEG=[['limit','하루 놀이 제한',[['off','없음'],['time','시간으�
 ['th','생각 놀이 난이도',[[0,'쉬움'],[1,'보통'],[2,'어려움']],'어려울수록 시소와 단서가 늘고 규칙이 복잡해져요.'],
 ['len','한 판 문제 수',[[3,'3문제'],[5,'5문제'],[10,'10문제']],'동물 꾸미기는 5문제까지만 나와요.'],
 ['lift','엘리베이터 말',[['ko','한국어'],['en','영어']]],
+['mic','영어로 말하기: 마이크',[[true,'마이크로 말하기'],[false,'그림 누르기']],'아이 목소리는 이 기기 안에서만 알아듣고, 보내거나 저장하지 않아요.'],
 ['rate','목소리 빠르기',[[.85,'느리게'],[1,'보통'],[1.15,'빠르게']]],
 ['sfx','효과음',[[true,'켜기'],[false,'끄기']]]];
 const DET={mins:[10,15,20,30,45,60].map(m=>[m,m+'분']),plays:[3,5,7,10,15].map(m=>[m,m+'판'])};
@@ -1087,7 +1179,7 @@ function settings(){
    +['숫자 놀이','영어 놀이','파닉스','생각 놀이'].map((t,ti)=>row('보여줄 놀이: '+t,`<div class="chk">${G.map((d,i)=>[d,i]).filter(x=>x[0][5]===ti).map(([d,i])=>`<label><input type="checkbox" id="show${i}" data-g="${i}" ${CFG.hide.includes(i)?'':'checked'}><span>${d[2]}</span></label>`).join('')}</div>`)).join('');
 }
 $('opts').onclick=e=>{if(e.target.id==='again0'){U.sec=U.plays=U.cd=0;U.half=false;saveU();$('used').textContent='0분, 0판';$('saved').textContent='오늘 놀이를 처음부터 다시 셀게요.';return}const b=e.target.closest('[data-k]');if(!b)return;const r=SEG.find(x=>x[0]===b.dataset.k)||[b.dataset.k,'',DET[b.dataset.k]];CFG[r[0]]=r[2][b.dataset.i][0];keep();
-  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(r[0]==='rate'){for(const k in buf)delete buf[k];say('hello')}if(r[0]==='limit')settings();if(['limit','mins','plays'].includes(r[0])){U.cd=0;saveU()}if(r[0]==='sfx')beep(659)};
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(r[0]==='rate'){for(const k in buf)delete buf[k];say('hello')}if(r[0]==='limit')settings();if(['limit','mins','plays'].includes(r[0])){U.cd=0;saveU()}if(r[0]==='mic')MIC.mode=null;if(r[0]==='sfx')beep(659)};
 $('opts').oninput=e=>{if(e.target.id==='vol'){CFG.vol=+e.target.value;$('volo').textContent=CFG.vol+'%';keep()}};
 $('opts').onchange=e=>{if(e.target.id==='vol')return say('hello');const g=e.target.dataset.g;if(g==null)return;CFG.hide=CFG.hide.filter(x=>x!==+g);if(!e.target.checked)CFG.hide.push(+g);keep()};
 $('reset').onclick=()=>{Object.assign(CFG,BASE,{hide:[]});keep();for(const k in buf)delete buf[k];settings();$('saved').textContent='처음 설정으로 되돌렸어요.'};
@@ -1123,7 +1215,7 @@ $('gform').onsubmit=e=>{e.preventDefault();if(+$('ans').value===key){ctx();$('ga
 
 $('gang').innerHTML=K.map(k=>`<div>${pal(k)}</div>`).join('');
 $('fl').innerHTML=[[90,690],[240,740],[420,670],[610,750],[800,680],[980,740],[1120,670]].map(([x,y],i)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(r=>`<circle cy="-9" r="7" fill="${['#fff','#ffd0de','#fff2a8'][i%3]}" transform="rotate(${r})"/>`).join('')}<circle r="5" fill="#ffb400"/></g>`).join('');
-$('back').onclick=$('out').onclick=home;$('again').onclick=()=>start(game);$('say').onclick=()=>{if(!lock&&ask.length)say(...ask)};
+$('back').onclick=$('out').onclick=home;$('again').onclick=()=>start(game);$('say').onclick=()=>{if(MIC.stop)return MIC.stop({t:'again'});if(!lock&&ask.length)say(...ask)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else ac?.resume()});
 
 /* 전체 화면 */
