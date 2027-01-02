@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
 <main id="lock" hidden><form id="lkf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#3a2348" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#ffc928" stroke="#3a2348" stroke-width="6"/><circle cx="50" cy="64" r="7" fill="#3a2348"/><path d="M50 66v13" stroke="#3a2348" stroke-width="7" stroke-linecap="round"/></svg><div id="lkb"></div><p id="lkm" aria-live="polite"></p></form></main>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 12판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 13판)</small></main>
 <main id="map" hidden><div id="mtop"><button id="mtc" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="mtx" aria-live="polite"></p><div id="mst" role="img"></div><button class="rnd" id="mgear" aria-label="설정"></button></div><div id="mpl"></div><div id="mbt"><div id="mkd" aria-hidden="true"></div><button id="story">이야기 보기</button></div><button id="nopk" hidden>보호자님, 아이들 그림이 아직 없어요. 눌러서 꾸러미 파일을 넣어 주세요.</button></main>
 <main id="fin" hidden><div id="fcf" aria-hidden="true"></div><h1></h1><div class="eg"><div id="fg"></div><div id="ft"></div></div><button class="big a" id="fgo">지도로 가기</button></main>
 
@@ -474,7 +474,7 @@ let ac,T=0,cur;const raw={},buf={};
 const ctx=()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});return ac};
 // 대사 묶음: 기본, 식, 영어
 const pack={},file=k=>k.startsWith('en_')?'voice-en':/^(add|sub)\d/.test(k)?'voice-eq':/^(f|go|m)_/.test(k)?'voice-lift':'voice';
-const VV='1071d7dd';/* 음성을 바꿀 때마다 바뀌는 번호: 예전 파일이 기기에 남아 있어도 새로 받는다 */
+const VV='4c4fc2e5';/* 음성을 바꿀 때마다 바뀌는 번호: 예전 파일이 기기에 남아 있어도 새로 받는다 */
 const load=f=>pack[f]??=fetch('voice/'+f+'.json?v='+VV,{cache:'no-cache'}).then(r=>r.ok?r:fetch('voice/'+f+'.json',{cache:'reload'})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>raw[x.k]=x.d)}).catch(e=>{delete pack[f];throw e});
 const get=async k=>{if(k.startsWith('p_')){const v=PACK?.voice?.[k];if(!v)throw 0;return Uint8Array.from(atob(v),c=>c.charCodeAt(0)).buffer}await load(file(k));return Uint8Array.from(atob(raw[k]),c=>c.charCodeAt(0)).buffer};
 // 높낮이는 그대로 두고 빠르기만 바꾸기 (WSOLA)
