@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
 <main id="lock" hidden><form id="lkf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#3a2348" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#ffc928" stroke="#3a2348" stroke-width="6"/><circle cx="50" cy="64" r="7" fill="#3a2348"/><path d="M50 66v13" stroke="#3a2348" stroke-width="7" stroke-linecap="round"/></svg><div id="lkb"></div><p id="lkm" aria-live="polite"></p></form></main>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center"><span id="vc" hidden>이 콘텐츠는 인공지능 가상 연기자 서비스, 타입캐스트를 활용하여 제작되었습니다. https://typecast.ai<br></span>(1월 2일 9판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center"><span id="vc" hidden>이 콘텐츠는 인공지능 가상 연기자 서비스, 타입캐스트를 활용하여 제작되었습니다. https://typecast.ai<br></span>(1월 2일 10판)</small></main>
 <main id="map" hidden><div id="mtop"><button id="mtc" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="mtx" aria-live="polite"></p><div id="mst" role="img"></div><button class="rnd" id="mgear" aria-label="설정"></button></div><div id="mpl"></div><div id="mbt"><div id="mkd" aria-hidden="true"></div><button id="story">이야기 보기</button></div><button id="nopk" hidden>보호자님, 아이들 그림이 아직 없어요. 눌러서 꾸러미 파일을 넣어 주세요.</button></main>
 <main id="fin" hidden><div id="fcf" aria-hidden="true"></div><h1></h1><div class="eg"><div id="fg"></div><div id="ft"></div></div><button class="big a" id="fgo">지도로 가기</button></main>
 
@@ -300,6 +300,11 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 #fin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;position:relative}#fin h1{background:#fff;border:5px solid var(--ink);border-radius:30px;padding:14px 26px;max-width:960px;font-size:clamp(22px,3.400vw,36px);line-height:1.35;z-index:1}#fg{display:flex;align-items:flex-end;justify-content:center;flex:1 1 0;min-width:0;height:min(44vh,400px)}#fg>div{flex:0 1 150px;min-width:0}#fg>.ck{position:relative;flex:none;height:78%;aspect-ratio:444/896}#fg>.ck.sm{height:60%}#ft{flex:none;height:min(50vh,440px);aspect-ratio:556/932}
 #fcf{position:absolute;inset:0;overflow:hidden;pointer-events:none}#fcf svg{position:absolute;top:-50px;width:34px;animation:fal 4s infinite linear}@keyframes fal{to{transform:translateY(115vh) rotate(300deg)}}
 @media(orientation:portrait){#fg{flex:none;width:100%;height:min(26vh,300px)}#ft{height:min(34vh,420px)}}
+/* 둥글게 둥글게 */
+.rg{position:absolute;inset:0}.rf,.rk{position:absolute;left:0;top:0;padding:0;background:none;transition:transform .45s,opacity .3s}.rf{aspect-ratio:1/1.18}.rf .pal{display:block}.rk{width:calc(var(--h)*.4955);height:var(--h);pointer-events:none}.spin .rf,.spin .rk{transition:none}
+.hoop{position:absolute;border:10px solid var(--coral);border-radius:50%/46%;background:#fffb;transition:opacity .3s}.hoop b{position:absolute;left:50%;top:-30px;translate:-50%;z-index:9;background:var(--ink);color:#fff;border-radius:99px;padding:2px 22px 4px;font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.15;white-space:nowrap}.hoop small{font-size:.6em}
+.spin .hoop{opacity:0}.done .hoop{border-color:#3bab4b;background:#fff3b8}.done .rf[aria-pressed=false]{opacity:.3}.rf.hint{border-radius:40%}.rk .kb{left:60%;top:-16%}
+.sidek.bye2{right:100%;height:84%;animation:wkin .8s ease-out}.bye2 .kc{transform:scaleX(-1)}@media(orientation:landscape){#end:has(.bye2) #gang>:last-child{visibility:hidden}}@keyframes wkin{from{transform:translateX(-90vw)}}.sidek .kb{left:auto;right:10%;top:-22%}@media(orientation:portrait){.sidek .kb{left:10%;right:auto}}
 #et,#bt{position:relative}.sidek{position:absolute;right:88%;bottom:0;height:68%;aspect-ratio:444/896}
 .fb.dn{transform:translateY(5px) scale(.93);background:var(--sun);box-shadow:none}
 #cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px)}#cover h1{font-size:clamp(34px,6.500vw,58px)}#ct{flex:0 1 620px;min-height:0;aspect-ratio:556/932}#cs{margin:0;max-width:760px;background:#fff;border:5px solid var(--ink);border-radius:28px;padding:12px 24px;font-size:clamp(20px,3vw,30px);line-height:1.35;text-align:center}#go{flex:none}#vo{font-size:15px;line-height:1.2;color:#24431c}
@@ -325,7 +330,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 <div id="tell" hidden><div class="star"></div><p></p></div>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><form id="gform"><h2 id="gt">보호자 확인</h2><div id="mul" style="display:block"></div><input id="ans" type="text" inputmode="numeric" autocomplete="off" aria-label="곱셈 답"><p id="gmsg" aria-live="polite"></p><div><button type="button" id="gno">닫기</button><button type="submit">열기</button></div></form></div>
 
-<script src="js/lines.js?v=c3a5772c"></script>
+<script src="js/lines.js?v=ebcd851c"></script>
 <script>{
 const $=i=>document.getElementById(i),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),mix=a=>{a=[...a];for(let i=a.length;i-->1;){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),H=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
@@ -513,14 +518,14 @@ const SPK0=$('say').innerHTML;let hs=null;
 function host(){const t=!isEn();if(hs===t)return;hs=t;$('say').classList.toggle('tea',t);$('say').innerHTML=t?`<span>${bust()}</span><i>${SPK0}</i>`:SPK0}
 async function next(){
   if(qi<total()&&!(await limitNews()))return;
-  if(qi>=total()){show('end');$('et').innerHTML=(isEn()?'':tch())+(kidc('a')&&`<span class="sidek hr"${isEn()?' style="right:20%"':''}>${kidc('a')}</span>`);$('et').hidden=isEn()&&!kidc('a');const piece=!STAR().got[tab];if(piece){STAR().got[tab]=1;saveS()}beep(523,659,784,1047);all($('gang'),'cheer');const u=grade();const k=u?'':isEn()&&game===18&&R(0,1)?'en_end18':isEn()&&R(0,2)?'en_end'+bag('ee',5):!isEn()&&pv('p_end',tab?3:2)||(!isEn()&&!R(0,2)?'t_end'+bag('te',2):R(0,2)?'end'+bag('e',10):'endg'+game);
+  if(qi>=total()){show('end');$('et').innerHTML=(isEn()?'':tch())+(kidc('a')&&`<span class="sidek ${tab?'wv bye2':'hr'}"${isEn()?' style="right:20%"':''}>${kidc('a')}</span>`);$('et').hidden=isEn()&&!kidc('a');const piece=!STAR().got[tab];if(piece){STAR().got[tab]=1;saveS()}beep(523,659,784,1047);all($('gang'),'cheer');const u=grade();const k=u?'':isEn()&&game===18&&R(0,1)?'en_end18':isEn()&&R(0,2)?'en_end'+bag('ee',5):!isEn()&&pv('p_end',tab&&game!==24?3:2)||(!isEn()&&!R(0,2)?'t_end'+bag('te',2):R(0,2)?'end'+bag('e',10):raw['endg'+game]?'endg'+game:'end'+bag('e',10));
     $('end').querySelector('h1').textContent=u?`이제 ${[5,10,20][u]}까지 도전!`:k.startsWith('en_')?LINES[k]:LINES[k].split(/(?<=[!?])\s/)[0];
-    played();const g9=game;say(k||'end'+bag('e',10),...(u?['up'+u]:[])).then(async ok=>{if(ok&&piece&&!$('end').hidden&&g9===game){ok=await found(tab);if(ok&&allS())return finale()}if(ok&&over()&&!U.cd&&!$('end').hidden&&g9===game)bye()});return}
+    played();const g9=game;const kb=tab&&!isEn()&&kidc('a');say(k||'end'+bag('e',10),...(u?['up'+u]:[]),...(kb?[()=>bub($('et').querySelector('.sidek'),'p_ay1'),...['p_ay1'].filter(has),700]:[])).then(async ok=>{if(ok&&piece&&!$('end').hidden&&g9===game){ok=await found(tab);if(ok&&allS())return finale()}if(ok&&over()&&!U.cd&&!$('end').hidden&&g9===game)bye()});return}
   show('play');dots();host();lock=false;miss=mq=0;ask=[];hint=fit=()=>{};$('picks').innerHTML=$('stage').innerHTML='';$('picks').onclick=$('picks').onpointerdown=$('picks').onpointermove=$('picks').onpointerup=$('picks').onpointercancel=null;$('eq').hidden=true;
   G[game][0]();fit();
 }
 const friend=()=>{let k;do k=K[R(0,5)];while(k===last);return last=k};
-async function right(e,...q){const g=game;lock=true;if(miss+mq)slip++;note1(miss+mq);e.classList.add('ok');beep(659,784,1047);qi++;dots();if(!isEn())magic();const kl=qi%2?cameo():'';all($('stage'),joy||ACT[[1,2,3,4,5,7,8,9][R(0,7)]]);joy='';if(await say(isEn()?'en_yes'+bag('ey',8):kl||pv('p_yes',tab?6:5)||pickT('yes',bag('y',13),10),...q,350)&&!$('play').hidden&&game===g)next()}
+async function right(e,...q){const g=game;lock=true;if(miss+mq)slip++;note1(miss+mq);e.classList.add('ok');beep(659,784,1047);qi++;dots();if(!isEn())magic();const kl=game===24?rkSay():qi%2?cameo():'';all($('stage'),joy||ACT[[1,2,3,4,5,7,8,9][R(0,7)]]);joy='';if(await say(isEn()?'en_yes'+bag('ey',8):kl||pv('p_yes',tab&&game!==24?6:5)||pickT('yes',bag('y',13),10),...q,350)&&!$('play').hidden&&game===g)next()}
 function wrong(e,...q){miss++;anim(e,'no');tone('sine',330,220,.25,.1);act($('stage'),'shy');if(q[0]==='again'&&!isEn()&&!R(0,1))q[0]=pv('p_no',2)||'t_no0';if(miss>1)hint();else say(...q)}
 function picks(list,ans,draw,label,good,bad){
   const p=$('picks');p.innerHTML=list.map((v,i)=>`<button class="pick in" data-i="${i}" aria-label="${label(v)}">${draw(v)}</button>`).join('');
@@ -536,7 +541,7 @@ const tag=(e,n)=>{e.querySelector('.tag')?.remove();e.insertAdjacentHTML('before
    놀이마다 1~6단계. 한 판이 끝날 때 처음에 바로 맞힌 비율, 도움받은 횟수, 걸린 시간으로 올리고 내린다 */
 const KID={id:'',name:'',nd:false,g:{},r:0,q:[],au:null,sv:0,wait:0};try{Object.assign(KID,JSON.parse(localStorage.getItem('animal-kid')||'{}'))}catch{}
 const saveK=()=>{try{localStorage.setItem('animal-kid',JSON.stringify(KID))}catch{}};
-const KEY=g=>g<6||g===18?'lv':g<17?'en':'th',FREE=[15,16,23],uuid=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const KEY=g=>g<6||g===18||g===24?'lv':g<17?'en':'th',FREE=[15,16,23],uuid=()=>crypto.randomUUID?.()||'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const step=g=>KID.g[g]?.s??CFG[KEY(g)]*2;let rec=null;
 function aim(g){Object.assign(X,{lv:CFG.lv,en:CFG.en,th:CFG.th,half:null});if(CFG.auto&&!FREE.includes(g)){const s=step(g);X[KEY(g)]=s>>1;X.half=s&1}rec={n:0,ok:0,help:0,t:Date.now()}}
 const note1=m=>{if(rec){rec.n++;if(!m)rec.ok++;if(m>1)rec.help++}};
@@ -1182,6 +1187,49 @@ function clue(){
 /* ---------- 처음 화면 ---------- */
 const dot=(x,y,r=9)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`,tx=(s,z=50)=>`<text x="80" y="48" text-anchor="middle" font-size="${z}" fill="#fff" letter-spacing="5">${s}</text>`;
 const en=(t,x=46)=>`<text x="${x}" y="49" text-anchor="middle" font-size="54" fill="#fff" class="abc">${t}</text>`;
+/* 둥글게 둥글게: 음악에 맞춰 돌다가 부른 수만큼 친구를 골라 한 모둠으로 묶는다. 아이는 수에 넣지 않는다 */
+const RT=[[392,523,659,523],[440,587,698,587],[494,587,784,587],[659,523,392,523]];
+// 새 대사의 녹음이 아직 없으면 이미 있는 비슷한 녹음으로 대신한다
+const rv=(k,...f)=>raw[k]?[k]:f;
+async function circle(){
+  const L=[[2,3,4,5],[4,5,6,7,8],[6,7,8,9,10]][X.lv],s0=st(),n=fresh(L.slice(s0>2?1:0,s0<2?-1:undefined)),M=Math.min(12,n+R(2,3)),g=game,kid=kidc('a'),sel=[];
+  const t=H(`<div class="rg spin"><div class="hoop"><b>${n}<small>명</small></b></div><div class="rk hr">${kid}</div></div>`);
+  const fs=mix([...K,...K]).slice(0,M).map(k=>{const e=H(`<button class="rf" aria-pressed="false" aria-label="${LINES['nm_'+k].slice(0,-1)}">${pal(k)}</button>`);t.append(e);return e});
+  const ok=H(`<button class="okb" aria-label="다 모였어요"><svg viewBox="0 0 100 100"><path d="M16 54l24 24 44-54" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`);ok.style.visibility='hidden';
+  $('stage').append(t);$('picks').append(ok);
+  const alive=()=>t.isConnected&&game===g&&!$('play').hidden;
+  // c개를 w×h 안에 놓을 때 가장 크게 들어가는 칸
+  const grid=(c,w,h)=>{let b=[0,1];for(let i=1;i<=c;i++){const s=Math.min(w/i,h/Math.ceil(c/i)/1.18);if(s>b[0])b=[s,i]}return b},put=(e,x,y,z=1)=>{e.style.transform=`translate(${x}px,${y}px)`;e.style.zIndex=z};
+  let a=0;
+  fit=()=>{const [w,h]=box(),kd=t.querySelector('.rk'),hp=t.querySelector('.hoop');
+    if(t.classList.contains('spin')){const kh=kid?h*.42:0,s=Math.min(120,w*.17,h*.24,(w+h)*1.25/M),rx=(w-s)/2*.94,ry=(h-s*1.18)/2*.94;
+      fs.forEach((e,i)=>{const r=a+i/M*Math.PI*2;e.style.width=s+'px';put(e,w/2+rx*Math.cos(r)-s/2,h/2+ry*Math.sin(r)-s*.59,2+Math.round(50+50*Math.sin(r)))});
+      vars(kd,{h:kh+'px'});return put(kd,w/2-kh*.248,h/2-kh/2,52)}
+    const hh=h*.48,ph=h-hh,kh=kid?Math.min(hh*.96,w*.42):0,kw=kh*.4955,x0=kw?kw+12:4,hw=Math.min(w-x0-6,hh*3),hx=Math.max(x0,(w-hw)/2),cap=Math.max(n,sel.length);
+    const [p,pc]=grid(M,w*.98,ph*.97),[q,qc]=grid(cap,hw*.86,hh*.76),s=Math.min(p,q,130),pr=Math.ceil(M/pc),qr=Math.ceil(cap/qc),px=Math.min(w*.98/pc,s*1.5),py=ph/pr,qy=hh*.8/qr;
+    hp.style.cssText=`left:${hx}px;top:${ph}px;width:${hw}px;height:${hh-4}px`;vars(kd,{h:kh+'px'});put(kd,hx-kw-6,h-kh,3);
+    fs.forEach((e,i)=>{e.style.width=s+'px';const j=sel.indexOf(e);
+      if(j<0){const r=i/pc|0,c=i%pc,m=r===pr-1?M-r*pc:pc;put(e,w/2+(c-(m-1)/2)*px-s/2,py*(r+.5)-s*.59,5)}
+      else{const r=j/qc|0,c=j%qc,m=r===qr-1?cap-r*qc:qc;put(e,hx+hw/2+(c-(m-1)/2)*s-s/2,ph+hh*.14+qy*(r+.5)-s*.59,5+r)}})};
+  // 두 번 틀리면 더 부를 친구나 돌려보낼 친구, 다 맞으면 단추가 반짝인다
+  const mark=()=>{const d=n-sel.length,rest=fs.filter(e=>!sel.includes(e)),on=miss<2?[]:d>0?rest.slice(0,d):sel.slice(n);fs.forEach(e=>e.classList.toggle('hint',on.includes(e)));ok.classList.toggle('hint',miss>1&&!d)};
+  lock=true;fit();let t0=performance.now();
+  const turn=now=>{if(!alive()||!t.classList.contains('spin'))return;a+=Math.min(50,now-t0)*.0013;t0=now;fit();requestAnimationFrame(turn)};if(!calm)requestAnimationFrame(turn);
+  if(!qi&&!await say('rd_i'))return;
+  for(const b of RT){if(!alive())return;b.forEach((f,i)=>tone('triangle',f,f,.22,.09,i*.2));tone('sine',b[0]/2,b[0]/2,.3,.1);await wait(800)}
+  if(!alive())return;
+  t.classList.remove('spin');t.querySelector('.rk').classList.remove('hr');ok.style.visibility='';fit();beep(784,1047);anim(t.querySelector('.hoop b'),'in');
+  const call=rv('rd_'+n,'n'+n);ask=[...call,...rv('rd_chk','m_chk')];lock=false;say(...(qi<2?ask:call));
+  t.onclick=ev=>{const e=ev.target.closest('.rf');if(!e||lock)return;const j=sel.indexOf(e);
+    if(j<0){sel.push(e);boing();act(e.querySelector('.pal'),'jump')}else{sel.splice(j,1);tone('sine',420,260,.16,.1)}
+    e.setAttribute('aria-pressed',j<0);fit();mark();if(sel.length)say('n'+sel.length);else hush()};
+  ok.onclick=()=>{if(lock)return;const c=sel.length;
+    if(c!==n){miss++;anim(ok,'no');tone('sine',330,220,.25,.1);mark();return say(...(c?['n'+c]:[]),...(c>n?rv('rd_over','recount'):rv('rd_less')),...call)}
+    t.classList.add('done');fs.forEach(e=>e.classList.remove('hint'));t.querySelector('.rk').classList.add('hr');joy='dance';right(ok,...rv('rd_ok'))};
+}
+// 이 놀이에서는 이미 나와 있는 아이가 그 자리에서 말한다
+const rkSay=()=>{const e=document.querySelector('.rk'),k='p_ay'+bag('rk',5);if(!kidc('a')||!e)return'';bub(e,k);return has(k)?k:''};
+
 const im=(w,x,y=2,z=.56)=>`<g transform="translate(${x} ${y}) scale(${z})">${P[w].replace('<svg ','<svg ')}</g>`;
 const G=[[bus,'bear','버스 타기','#f2513a',`<path d="M22 8h104q14 2 16 26v12H22z" fill="#fff"/><path d="M32 15h20v14H32zM60 15h20v14H60zM88 15h20v14H88z" fill="#f2513a"/><circle cx="46" cy="48" r="9" fill="#3a2348"/><circle cx="116" cy="48" r="9" fill="#3a2348"/>`],
 [snack,'rabbit','간식 먹이기','#e8468f',`<g transform="translate(18 2) scale(.55)">${FD.apple[1]}</g><g transform="translate(86 2) scale(.55)">${FD.berry[1]}</g>`],
@@ -1206,9 +1254,10 @@ const G=[[bus,'bear','버스 타기','#f2513a',`<path d="M22 8h104q14 2 16 26v12
 [odd,'cat','다른 하나','#0e7f93',[24,61,98].map(x=>`<circle cx="${x}" cy="30" r="15" fill="#fff"/>`).join('')+'<rect x="122" y="15" width="30" height="30" rx="5" fill="#ffc928"/>'],
 [rule,'rabbit','규칙 찾기','#8a56d6','<circle cx="22" cy="30" r="15" fill="#ffc928"/><path d="M62 14l17 31H45z" fill="#fff"/><circle cx="102" cy="30" r="15" fill="#ff9fc0"/><text x="140" y="46" text-anchor="middle" font-size="44" fill="#fff">?</text>'],
 [clue,'dino','누가 그랬을까','#b5382a',im('hat',14)+'<circle cx="112" cy="26" r="17" fill="none" stroke="#fff" stroke-width="7"/><path d="M125 39l14 15" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'],
-[chat,'bear','영어로 말하기','#b5382a','<path d="M22 6h84a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H58L40 58V48H22a12 12 0 0 1-12-12V18A12 12 0 0 1 22 6z" fill="#fff"/><text x="64" y="37" text-anchor="middle" font-size="27" fill="#b5382a">Hello!</text><rect x="130" y="8" width="18" height="28" rx="9" fill="#ffc928"/><path d="M124 28a15 15 0 0 0 30 0M139 43v11" fill="none" stroke="#ffc928" stroke-width="5" stroke-linecap="round"/>']];
+[chat,'bear','영어로 말하기','#b5382a','<path d="M22 6h84a12 12 0 0 1 12 12v18a12 12 0 0 1-12 12H58L40 58V48H22a12 12 0 0 1-12-12V18A12 12 0 0 1 22 6z" fill="#fff"/><text x="64" y="37" text-anchor="middle" font-size="27" fill="#b5382a">Hello!</text><rect x="130" y="8" width="18" height="28" rx="9" fill="#ffc928"/><path d="M124 28a15 15 0 0 0 30 0M139 43v11" fill="none" stroke="#ffc928" stroke-width="5" stroke-linecap="round"/>'],
+[circle,'chick','둥글게 둥글게','#c8356f','<ellipse cx="80" cy="30" rx="62" ry="24" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 9"/>'+[[50,24],[80,20],[110,24],[65,40],[95,40]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${i%2?'#fff':'#ffc928'}"/>`).join('')]];
 // 놀이는 세 장소로 나눈다. 진짜 장소 이름은 비공개 꾸러미에 있다
-const PL=[[0,4,5,21,7,8,9,10],[1,14,2,16,11,15,23],[18,3,12,13,19,20,22]],ORDER=PL.flat(),PC=['#2f7de1','#e8468f','#23874a'],plName=i=>PACK?.places?.[i]||['배우는 집','돌보는 집','신나는 놀이방'][i];
+const PL=[[0,4,5,21,7,8,9,10],[1,14,2,16,11,15,23],[18,24,3,12,13,19,20,22]],ORDER=PL.flat(),PC=['#2f7de1','#e8468f','#23874a'],plName=i=>PACK?.places?.[i]||['배우는 집','돌보는 집','신나는 놀이방'][i];
 G.forEach((d,i)=>d[5]=PL.findIndex(l=>l.includes(i)));
 const card=(w,svg,t)=>`${w?`<span class="who">${pal(w)}</span>`:''}<span class="card"><svg viewBox="0 0 160 60" aria-hidden="true">${svg}</svg>${t}</span>`;
 function doors(){
@@ -1221,7 +1270,7 @@ $('tomap').onclick=()=>{beep(587);map()};
 doors();
 /* ---------- 설정 화면: 어른용 곱셈을 풀어야 열린다 ---------- */
 const SEG=[['limit','하루 놀이 제한',[['off','없음'],['time','시간으로'],['count','판 수로']],'그날 처음 놀기 시작한 때부터 세고, 다음 날 다시 채워져요.'],
-['lv','덧셈·뺄셈 범위',[[0,'5까지'],[1,'10까지'],[2,'20까지']],'버스, 간식, 숨바꼭질, 풍선에 적용돼요. 엘리베이터는 5까지면 5층, 그 위로는 10층 건물이에요.'],
+['lv','덧셈·뺄셈 범위',[[0,'5까지'],[1,'10까지'],[2,'20까지']],'버스, 간식, 숨바꼭질, 풍선, 둥글게 둥글게에 적용돼요. 엘리베이터는 5까지면 5층, 그 위로는 10층 건물이에요.'],
 ['auto','난이도 자동 조절',[[true,'켜기'],[false,'끄기']],'켜면 놀이마다 따로 단계가 오르내려요. 아래 난이도 설정은 처음 하는 놀이의 시작 단계로만 쓰여요. 끄면 정한 난이도 그대로 나와요.'],
 ['en','영어·파닉스 난이도',[[0,'쉬움'],[1,'보통'],[2,'어려움']],'쉬움은 보기가 두 개예요. 어려울수록 보기가 늘고 두더지가 빨라져요.'],
 ['th','생각 놀이 난이도',[[0,'쉬움'],[1,'보통'],[2,'어려움']],'어려울수록 시소와 단서가 늘고 규칙이 복잡해져요.'],
