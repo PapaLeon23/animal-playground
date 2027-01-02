@@ -40,3 +40,10 @@
 - 글꼴: Jua https://fonts.google.com/specimen/Jua , Andika https://fonts.google.com/specimen/Andika
 - 동물 그림과 문제는 이 게임을 위해 새로 만들었습니다.
 - 꼴레리나 티쳐 그림은 저장소 주인이 만들어 넣은 것입니다.
+
+## 아이 기록과 자동 난이도
+
+- 놀이마다 1~6단계가 따로 있고, 한 판이 끝날 때마다 바로 맞힌 비율, 도움받은 횟수, 걸린 시간으로 오르내립니다. (`index.html`의 `nextStep`)
+- 기록은 기기 안(localStorage `animal-kid`)에 먼저 저장하고, 보호자가 이메일로 로그인하면 Supabase(`children`, `plays` 표)에도 저장합니다.
+- 코드에 있는 `sb_publishable_…` 키는 공개용입니다. 표마다 행 단위 보안(RLS)이 켜져 있어 로그인한 보호자 자신의 기록만 읽고 쓸 수 있습니다. 비밀 키(`sb_secret_…`)는 이 저장소에 절대 넣지 마세요.
+- Supabase 대시보드의 Authentication → URL Configuration에서 Site URL을 `https://papaleon23.github.io/animal-playground/`로 정해야 메일 링크가 게임으로 돌아옵니다.
