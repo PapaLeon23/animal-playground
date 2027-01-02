@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
 <main id="lock" hidden><form id="lkf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#3a2348" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#ffc928" stroke="#3a2348" stroke-width="6"/><circle cx="50" cy="64" r="7" fill="#3a2348"/><path d="M50 66v13" stroke="#3a2348" stroke-width="7" stroke-linecap="round"/></svg><div id="lkb"></div><p id="lkm" aria-live="polite"></p></form></main>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 19판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 20판)</small></main>
 <main id="map" hidden><div id="mtop"><button id="mtc" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="mtx" aria-live="polite"></p><div id="mst" role="img"></div><button class="rnd" id="mgear" aria-label="설정"></button></div><div id="mpl"></div><div id="mbt"><div id="mkd" aria-hidden="true"></div><button id="story">이야기 보기</button></div><button id="nopk" hidden>보호자님, 아이들 그림이 아직 없어요. 눌러서 꾸러미 파일을 넣어 주세요.</button></main>
 <main id="fin" hidden><div id="fcf" aria-hidden="true"></div><h1></h1><div class="eg"><div id="fg"></div><div id="ft"></div></div><button class="big a" id="fgo">지도로 가기</button></main>
 
@@ -178,7 +178,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 .ls{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;container-type:normal}.ls .who2{width:var(--ew);height:calc(var(--ew)*1.18);flex:none}
 .tiles{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:16px;flex:none}
 .tile{width:var(--tw);display:flex;flex-direction:column;gap:10px;flex:none}.tb{width:100%;height:var(--th);border-radius:34px;background:#fff;box-shadow:0 9px 0 #0002;position:relative;display:grid;place-items:center;padding:5%;overflow:hidden}.tb:active{transform:translateY(5px);box-shadow:0 4px 0 #0002}
-.tb>svg,.tb>.bx{width:86%;height:86%;min-height:0}.tb>.bx{position:relative;display:grid;place-items:center}.tb .pal{min-height:0}.tile .ear{height:54px}.tile.out{opacity:.38}.tile.out .tb{box-shadow:none}
+.tb>svg,.tb>.bx{width:86%;height:86%;min-height:0}.tb>.bx{position:relative;display:grid;place-items:center}.tb .pal{min-height:0}.tile .ear{height:54px}.pick.tile{width:clamp(88px,19vw,140px);display:grid;gap:0}.tile.out{opacity:.38}.tile.out .tb{box-shadow:none}
 .tb .ltr{font:700 calc(var(--th)*.62)/1 Andika,"Comic Sans MS",sans-serif}
 .huge.spin .al{animation:spB 1.400s linear}@keyframes spB{0%,100%{transform:scaleX(1)}22%{transform:translateY(-8px) scaleX(.12)}28%{transform:translateY(-9px) scaleX(-.12)}50%{transform:translateY(-12px) scaleX(-1)}72%{transform:translateY(-9px) scaleX(-.12)}78%{transform:translateY(-8px) scaleX(.12)}}
 .tb>.bx{height:78%;margin-top:7%}.tb>.bx.sus{height:90%;margin-top:0}
@@ -203,7 +203,10 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 .tlk{display:flex;align-items:center;justify-content:space-evenly;width:100%;height:100%;gap:12px}.tlk.col{flex-direction:column}.tw{position:relative;flex:none;width:var(--p);padding-top:64px}.tw>.pal{width:100%;display:block;height:calc(var(--p)*1.18)}.tbb{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:8px 16px;font-size:clamp(18px,2.400vw,27px);line-height:1.2;text-align:center;width:max-content;max-width:min(150%,92vw);z-index:3}
 .tgo{position:absolute;right:-8%;bottom:0;display:flex;z-index:2}.tgo span{width:calc(var(--p)*.34);height:calc(var(--p)*.34);margin-left:-8%}.tgo svg,.tcs svg{width:100%;height:100%;display:block}
 .tcs{display:flex;gap:20px;justify-content:center;flex:none}.tcs button{width:var(--z);height:calc(var(--z)*1.22);background:#fff;border:6px solid #fff;border-radius:36px;box-shadow:0 9px 0 #0002;padding:0;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:4px;min-width:0;transition:opacity .3s,transform .2s}.tcs button>svg,.tcs .tn{flex:none;width:calc(var(--z)*.88);height:calc(var(--z)*.88)}.tcs small{font:400 clamp(14px,min(calc(var(--z)*.125),calc(var(--z)*1.7/var(--n))),34px)/1.15 Andika,sans-serif;white-space:nowrap}.tn{display:grid;place-items:center;font-weight:400;font-size:calc(var(--z)*.66);line-height:1;color:var(--blue)}.tcs .say1{border-color:var(--sun);transform:scale(1.05)}
-.mic{--v:0;--m:clamp(76px,12vh,104px);width:var(--m);height:var(--m);flex:none;align-self:center;border-radius:50%;background:#9aa5c0;display:grid;place-items:center;position:relative;transition:background .2s}.mic svg{width:58%;position:relative}.mic::before{content:"";position:absolute;inset:0;border-radius:50%;background:#3bab4b;opacity:0;transform:scale(calc(1 + var(--v)*.7));transition:transform .08s}.mic.live{background:#3bab4b}.mic.live::before{opacity:.35}.mic.think{background:var(--sun)}
+.mic{--v:0;--m:clamp(84px,14vh,124px);width:var(--m);height:var(--m);flex:none;align-self:center;border-radius:50%;background:#7c86a3;border:5px solid #fff;box-sizing:border-box;display:grid;place-items:center;position:relative;transform:scale(.62);opacity:.85;transition:transform .25s,background .2s}.mic svg{width:58%;position:relative}.mic::before,.mic::after{content:"";position:absolute;inset:-5px;border-radius:50%;opacity:0}
+/* 말할 차례: 배경에 없는 진분홍 + 흰 테두리 + 남색 테. 크게 튀어나오고 물결이 퍼지며 화면 둘레도 함께 빛난다 */
+.mic.live{background:#e0115f;transform:scale(1.08);opacity:1;box-shadow:0 0 0 5px var(--ink)}.mic.live::before{background:#e0115f;box-shadow:0 0 0 5px #fff;opacity:.6;z-index:-1;transform:scale(calc(1.1 + var(--v)*.55));transition:transform .08s}.mic.live::after{border:6px solid #fff;box-shadow:0 0 0 4px #e0115f;animation:ring 1.2s ease-out infinite}.mic.live svg{animation:mb .6s ease-in-out infinite alternate}@keyframes ring{0%{transform:scale(1);opacity:1}100%{transform:scale(1.55);opacity:0}}@keyframes mb{to{transform:scale(1.14)}}
+.mic.think{background:var(--sun);transform:scale(.8);opacity:1}#play:has(.mic.live)::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;border:clamp(8px,1.3vmin,14px) solid #e0115f;box-shadow:inset 0 0 0 5px #fff;animation:edge .8s ease-in-out infinite alternate}@keyframes edge{from{opacity:.55}}@media(prefers-reduced-motion:reduce){.mic.live::after,.mic.live svg,#play:has(.mic.live)::after{animation:none}}
 .tlk:has(.ai) .tbb{top:auto;bottom:calc(100% - 62px);font-size:clamp(17px,2vw,25px)}.tlk:not(.col):has(.ai) .tbb{max-width:calc(var(--p)*1.16)}.tcs.ai button{height:calc(var(--z)*1.3);justify-content:flex-start;padding-top:4%}.tcs.ai button>svg,.tcs.ai .tn{width:calc(var(--z)*.74);height:calc(var(--z)*.74)}.tcs.ai small{white-space:normal;text-wrap:balance;padding:0 5px;font-size:clamp(14px,calc(var(--z)*.118),30px);line-height:1.12}#play:has(#bd) #dots{background:#3a234877;border-radius:99px;padding:6px 14px}#bd{position:fixed;inset:0;width:100%;height:100%;z-index:-1}.tcs small i{font-style:normal;border-radius:8px;padding:0 2px;transition:background .15s}.tcs small i.on{background:var(--sun)}.tcs .dim{opacity:.35}.tcs .say1{opacity:1}.prp{position:absolute;right:-16%;bottom:2%;font-size:calc(var(--p)*.42);line-height:1;font-weight:400;z-index:2;filter:drop-shadow(0 4px 0 #0002)}#mre.mno{font:inherit;font-size:18px}.em{display:grid;place-items:center;font-size:calc(var(--z)*.56);line-height:1}.tks{display:flex;gap:3vw;align-items:center;justify-content:center;width:100%;height:100%}.tks button{position:relative;width:min(29%,46vh);background:#fffc;border:6px solid #fff;border-radius:40px;padding:10px 6px;box-shadow:0 9px 0 #0002}.tks span .pal{width:86%;display:block;margin:auto}.tks i{position:absolute;right:-3%;bottom:-3%;width:42%;aspect-ratio:1}.tks i svg{width:100%;height:100%}
 .mk2{display:flex;align-items:center;justify-content:center;gap:3vw;width:min(980px,96%);height:100%;margin:auto}.mk2>div:last-child{background:#fff;border:5px solid var(--ink);border-radius:30px;padding:20px 26px}.mk2 h2{margin:0 0 8px;font-weight:400;font-size:clamp(23px,3vw,34px)}.mk2 p{margin:0;font-size:clamp(17px,2vw,22px);line-height:1.5}.mk2 p b{font-weight:400;color:#1c6a37}.mkb{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 8px}.mkb .big{font-size:23px;padding:12px 26px}.mkb .big:not(.a){background:#f1e8d6}.mkp{flex:0 1 220px;min-width:0}.mkp .pal{width:100%}@media(max-width:620px){.mkp{display:none}}
 /* 도착한 층 */
@@ -307,7 +310,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 /* 둥글게 둥글게 */
 .rg{position:absolute;inset:0}.rf,.rk{position:absolute;left:0;top:0;padding:0;background:none;transition:transform .45s,opacity .3s}.rf{aspect-ratio:1/1.18}.rf .pal{display:block}.rk{width:calc(var(--h)*.4955);height:var(--h);pointer-events:none}.spin .rf,.spin .rk{transition:none}
 .hoop{position:absolute;border:10px solid var(--coral);border-radius:50%/46%;background:#fffb;transition:opacity .3s}.hoop b{position:absolute;left:50%;top:-30px;translate:-50%;z-index:9;background:var(--ink);color:#fff;border-radius:99px;padding:2px 22px 4px;font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.15;white-space:nowrap}.hoop small{font-size:.6em}
-.spin .hoop{opacity:0}.done .hoop{border-color:#3bab4b;background:#fff3b8}.done .rf[aria-pressed=false]{opacity:.3}.rf.hint{border-radius:40%}.rk .kb{left:60%;top:-16%}
+.rg.spin .al{animation:none}.spin .hoop{opacity:0}.done .hoop{border-color:#3bab4b;background:#fff3b8}.done .rf[aria-pressed=false]{opacity:.3}.rf.hint{border-radius:40%}.rk .kb{left:60%;top:-16%}
 .sidek.bye2{right:100%;height:84%;animation:wkin .8s ease-out}.bye2 .kc{transform:scaleX(-1)}@media(orientation:landscape){#end:has(.sidek) #gang>:last-child{visibility:hidden}}@media(orientation:landscape){#end:has(.b2) #gang>:nth-last-child(2){visibility:hidden}}.sidek.b2{right:166%;height:62%}@media(orientation:portrait){.sidek.b2{right:152%;height:56%}}@media(max-width:600px) and (orientation:portrait){.sidek.b2{right:auto;left:84%}}@keyframes wkin{from{transform:translateX(-90vw)}}.sidek .kb{left:auto;right:10%;top:-22%}@media(orientation:portrait){.sidek .kb{left:10%;right:auto}}
 #et,#bt{position:relative}.sidek{position:absolute;right:88%;bottom:0;height:68%;aspect-ratio:444/896}
 .fb.dn{transform:translateY(5px) scale(.93);background:var(--sun);box-shadow:none}
@@ -794,9 +797,10 @@ const others=(x,n)=>{const o=[];for(const c of mix(abc))if(o.length<n&&c!==x&&!c
 const holder=(k,txt,cls='',tagn='button')=>`<${tagn} class="lc ${cls}" ${tagn==='button'?`aria-label="${txt}"`:''}>${pal(k)}<span class="crd">${txt}</span></${tagn}>`;
 const pic=w=>A[w]?pal(w):`<svg viewBox="0 0 100 100" aria-hidden="true">${w==='carrot'?FD.carrot[1]:P[w]}</svg>`;
 /* 첫소리 찾기: "크, 크, 씨!"를 듣고 글자 고르기 */
-const SND=[...'bcdfghlmnprstvwz'];
+// 귀로 구별하기 어려운 첫소리는 한 화면에 같이 내지 않는다
+const SND=[...'bcdfghlmnprstvwz'],NEAR=['bvpf','lr','szc','cg','td','mn'],alike=(x,y)=>clash(x,y)||NEAR.some(t=>t.includes(x)&&t.includes(y));
 function first(){
-  const x=fresh(SND),o=[x];for(const c of mix(SND))if(o.length<[2,st()<2?3:4,4][X.en]&&c!==x&&!clash(c,x)&&!o.some(y=>clash(y,c)))o.push(c);
+  const x=fresh(SND),o=[x];for(const c of mix(SND))if(o.length<[2,st()<2?3:4,4][X.en]&&c!==x&&!o.some(y=>alike(y,c)))o.push(c);
   const list=mix(o),s='en_bs_'+x,w=mix(WORDS.filter(y=>y[0]===x))[0],ask2=[s,350,s];
   const ts=tiles(list,{draw:c=>`<span class="ltr">${c.toUpperCase()}</span>`,ear:c=>'en_bs_'+c,label:c=>c.toUpperCase(),max:330,pick:(t,c)=>{
     if(c!==x)return nope(t,'en_bs_'+c,300,...ask2);
@@ -834,7 +838,7 @@ function spell(){
 
 /* ---------- 세기·비교 ---------- */
 function count(){
-  const [a,b]=[[3,5],[6,9],[9,12],[12,16],[16,20]][st()],n=R(a,b),k=friend(),big=n>5;ask=['many_'+k];
+  const [a,b]=[[[2,4],[3,5],[4,6],[5,7],[6,9]],[[5,7],[6,9],[8,10],[9,12],[11,14]],[[9,12],[11,14],[13,16],[15,18],[17,20]]][X.lv][st()],n=R(a,b),k=friend(),big=n>5;ask=['many_'+k];
   const bt=`<button class="an" aria-label="${A[k].n}">`,r=big&&rack(n,'mat'),h=big?r.el:H(`<div class="herd">${(bt+pal(k)+'</button>').repeat(n)}</div>`);if(big)r.fill(Array(n).fill(face(k).replace(/^<span[^>]*>/,bt).replace(/<\/span>$/,'</button>')));$('stage').append(h);
   const items=big?r.items:()=>[...h.children];let c=0;const clear=()=>{c=0;untag()};
   h.onclick=ev=>{const e=ev.target.closest('.an');if(!e||lock||e.querySelector('.tag')||e.closest('.lit'))return;
@@ -848,7 +852,7 @@ function count(){
   say(...ask);
 }
 function compare(){
-  const more=qi%2===0,[lo,d]=[[R(1,2),R(4,5)],[R(1,3),R(3,4)],[R(3,5),3],[R(4,7),2],[R(5,9),1]][st()],ks=mix(K).slice(0,2),ns=mix([lo,lo+d]),good=ns.indexOf(more?lo+d:lo),q=more?'qmore':'qless';ask=[q];
+  const more=qi%2===0,[lo,d]=[[[R(1,2),R(3,5)],[R(1,3),R(3,4)],[R(2,3),3],[R(2,4),3],[R(3,5),3]],[[R(2,4),3],[R(3,5),3],[R(3,6),2],[R(4,7),2],[R(5,8),2]],[[R(4,6),2],[R(4,7),2],[R(4,7),1],[R(5,8),1],[R(6,9),1]]][X.lv][st()],ks=mix(K).slice(0,2),ns=mix([lo,lo+d]),good=ns.indexOf(more?lo+d:lo),q=more?'qmore':'qless';ask=[q];
   $('stage').innerHTML=`<div class="two">${ks.map((k,i)=>`<button class="side" aria-label="${A[k].n} 쪽"><span class="herd">${an(k).repeat(ns[i])}</span></button>`).join('')}</div>`;
   const sides=[...$('stage').querySelectorAll('.side')],nums=()=>sides.forEach((s,i)=>s.querySelector('.cnt')||s.insertAdjacentHTML('beforeend',`<span class="cnt in">${ns[i]}</span>`)),tell=(more?'more_':'less_')+ks[good];
   sides.forEach((s,i)=>s.onclick=()=>{if(lock)return;if(i===good){nums();right(s,tell)}else wrong(s,'again',q)});
@@ -1078,7 +1082,7 @@ function chat(){
     // 잘 안 되면 한 문장만 골라 다시 천천히 들려주고 따라 하게 한다
     const again=()=>{if(tg<0)tg=(bad+qt-1)%op.length;cs.forEach((x,i)=>x.classList.toggle('hint',i===tg));return model(tg)};
     while(here()){
-      await say(bad||qt?50:MIC.mode?'en_tk_turn':50);if(!here())return;if(MIC.mode)beep(880);/* 신호음이 마이크로 되돌아오지 않게 끝날 때까지 기다린다 */await wait(MIC.mode?420:140);if(!here())return;
+      await say(bad||qt?50:MIC.mode?'en_tk_turn':50);if(!here())return;if(MIC.mode)beep(784,1175);/* 신호음이 마이크로 되돌아오지 않게 끝날 때까지 기다린다 */await wait(MIC.mode?560:140);if(!here())return;
       // 높은 단계에서는 처음에 문장으로 말해 보게 하고, 그다음에는 짧은 대답도 받는다
       const r=await listen(op.map((o,i)=>({k:''+i,t:[o.t,...(o.short&&o.short!==o.t&&(!full||bad)?[o.short]:[])]})));if(!here())return;
       if(r.t==='off')return;
@@ -1201,7 +1205,7 @@ const WHEEL='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#ff
 function odd(){
   const cat={food:SETS[2].filter(x=>x!=='milk'),ride:SETS[0],animal:SETS[1],wear:['hat','crown','sunglasses','scarf','ribbon','boots','shoes']},c4=Object.keys(cat),deep=X.th===2?R(0,2)>0:X.th&&st()>1&&R(0,1);
   let g,three,x,no;
-  if(deep&&R(0,1)){g='red';three=[mix(['apple','strawberry'])[0],mix(['firetruck','car'])[0],'scarf'];x=mix(['banana','lion','egg','frog'])[0];no=['food','ride','animal']}
+  if(deep&&R(0,1)){g='red';three=[mix(['apple','strawberry'])[0],mix(['firetruck','car'])[0],'scarf'];x=mix(['banana','egg','frog'])[0];no=['food','ride','animal']}
   else if(deep){g='wheel';three=mix(['car','bus','truck','bike','van','firetruck']).slice(0,3);x=mix(['boat','rocket'])[0];no=['food','animal','wear']}
   else{const [p,q]=mix(c4);g=p;three=mix(cat[p]).slice(0,3);x=mix(cat[q])[0];no=c4.filter(y=>y!==p)}
   const why=()=>{

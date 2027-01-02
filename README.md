@@ -56,6 +56,7 @@
 - 표현을 고른 근거: 영어를 처음 배우는 유아가 "I want ___", "Let's play ___"처럼 통째로 익혀 바꿔 쓰는 말 https://files.coxcampus.org/4stagessecondlanguage.pdf , https://www.cde.ca.gov/sp/Cd/re/documents/psenglearnersed2.pdf (49쪽) / 어린이 영어 첫 단계의 부탁·제안 표현 https://www.cambridgeenglish.org/es/Images/young-learners-handbook-2024.pdf / 만 4세의 말과 사회성 발달 https://www.cdc.gov/act-early/milestones/4-years.html
 - 목소리는 `speech/`의 모델이 기기 안에서만 알아듣습니다. 보내거나 저장하지 않습니다. 자세한 내용은 `speech/README.md`에 있습니다.
 - 마이크가 없거나 거절하면 그림을 눌러서 할 수 있습니다.
+- 아이가 말할 차례에는 짧은 신호음이 난 뒤 마이크가 진분홍으로 크게 커지고 화면 둘레가 함께 빛납니다. 기다릴 때는 작은 회색, 알아듣는 중에는 노란색입니다.
 
 ### AI와 대화
 
