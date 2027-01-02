@@ -111,4 +111,9 @@ for(const c in S)L['en_bs_'+c]=`${c}, ${c}, ${c.toUpperCase()}!`;
 for(const w of new Set([...WORDS,...CVC])){L['en_w_'+w]=w[0].toUpperCase()+w.slice(1)+'!';if(WORDS.includes(w))L['en_is_'+w]=`${w[0].toUpperCase()} is for ${w}!`}
 CVC.forEach(w=>L['en_sp_'+w]=`${[...w.toUpperCase()].join(', ')}. ${w[0].toUpperCase()+w.slice(1)}!`);
 Object.assign(L,{en_yes0:'Great job!',en_yes1:'Excellent!',en_yes2:'Wow! You did it!',en_yes3:'Very good!',en_yes4:'Yes! That is right!',en_yes5:'Awesome!',en_yes6:'Well done!',en_yes7:'Perfect!'});
+// 별 조각 이야기. 이름이 들어간 진짜 대사와 녹음은 비공개 꾸러미(pack)의 lines, voice가 덮어쓴다. 여기에는 이름을 넣지 않는다
+Object.assign(L,{p_in0:'안녕! 나야 나, 꼴레리나 티쳐!',p_in1:'큰일 났어! 내 요술봉의 별빛이 세 조각으로 나뉘어서 멀리멀리 날아가 버렸어!',p_in2:'별 조각이 세 곳에 하나씩 숨어 있대. 같이 찾으러 가 줄래?',
+p_map0:'어디부터 가 볼까? 가고 싶은 곳을 눌러 봐!',p_map1:'별 조각을 하나 찾았어! 이제 두 개 남았네. 다음은 어디로 갈까?',p_map2:'우와, 별 조각이 두 개나 모였어! 이제 하나만 더 찾으면 돼!',p_map3:'별 조각을 다 모았어! 이제 가고 싶은 곳에서 마음껏 놀자!',
+p_go0:'도착했어! 티쳐랑 재미있게 배워 보자!',p_go1:'도착했어! 동물 친구들을 돌봐 주자!',p_go2:'놀이방에 도착했어! 신나게 놀아 볼까?',
+p_star0:'찾았다! 별 조각이야! 정말 고마워!',p_star1:'찾았다! 별 조각이야! 정말 잘했어!',p_star2:'찾았다! 별 조각이야! 최고야!',p_fin:'우와! 별 조각 세 개가 다 모였어! 요술봉이 다시 반짝반짝 빛나! 우리 다 같이 춤추자!'});
 }
