@@ -52,7 +52,9 @@ const out = (x: unknown, status = 200) => new Response(JSON.stringify(x), { stat
 const clean = (x: unknown, n: number) => String(x ?? "").replace(/[\u2018\u2019]/g, "'").replace(/[^\x20-\x7e]/g, " ").replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const emo = (x: unknown) => typeof x === "string" && /^[\p{Extended_Pictographic}\p{Emoji_Component}]{1,12}$/u.test(x) && !/^[\d#*]+$/.test(x) ? x : "";
 // 마지막 안전망: 아이에게 들려주지 않을 낱말이 섞이면 통째로 버린다
-const BAD = /\b(kill\w*|die[sd]?|dead|death|blood\w*|guns?|knife|knives|weapon\w*|sex\w*|naked|drugs?|beer|wine|alcohol|cigarettes?|hate|stupid|idiot|damn|hell|shit|fuck\w*|secrets?|address|password|phone number|how old are you|your name|https?|www)\b/i;
+const BAD = /\b(kill\w*|die[sd]?|dead|death|blood\w*|guns?|knife|knives|weapon\w*|sex\w*|naked|drugs?|beer|wine|alcohol|cigarettes?|hate|stupid|idiot|damn|hell|shit|fuck\w*|suicide|secrets?|address|password|phone number|how old are you|your name|https?|www)\b/i;
+
+const WORRY = /\b(hurts? (me|myself)|hits? me|touch(es|ed)? me|help me stop)\b/i;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
@@ -72,6 +74,8 @@ Deno.serve(async (req) => {
   const who = PLACE[b?.scene], lv = Math.min(5, Math.max(0, b?.level | 0)), turn = Math.min(TURNS, Math.max(0, b?.turn | 0));
   if (!who) return out({ e: "body" }, 400);
   const hist = (Array.isArray(b.hist) ? b.hist : []).slice(-TURNS).map((h: { q: string; a: string }) => `You asked: ${clean(h?.q, 120)}\nChild: <child>${clean(h?.a, 120) || "(no clear answer)"}</child>`);
+  // 걱정되는 말은 AI로 보내지 않는다. 기기가 먼저 거르고 여기서 한 번 더 거른다
+  if ((Array.isArray(b.hist) ? b.hist : []).some((h: { a: string }) => [BAD, WORRY].some((x) => x.test(clean(h?.a, 400))))) return out({ e: "unsafe" }, 422);
   const old = (Array.isArray(b.old) ? b.old : []).slice(-24).map((x: string) => clean(x, 90)).filter(Boolean);
   const msg = [
     `You are a friendly ${who[0]}. You and the child are ${who[1]}. Today's small situation to start from: ${clean(b.theme, 60) || who[1]}.\nExamples of expressions for this place: ${who[2]}`, LEVEL[lv],
