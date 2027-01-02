@@ -64,12 +64,12 @@
 - 보호자가 설정의 "영어로 말하기: 대화"에서 동의하고 켜면 AI(Anthropic의 Claude)가 오늘의 표현을 쓰는 상황 다섯 개를 판마다 새로 만듭니다. 상황은 기기의 영어 목소리로 읽고, 따라 할 표현은 늘 녹음된 목소리로 들려줍니다. 같은 곳에서 끌 수 있습니다. 만든 이야기는 보호자 화면에 이 기기에서만 최근 30번까지 남습니다.
 - AI에는 장소, 오늘의 표현, 전에 나온 상황 문장만 보냅니다. 아이가 한 말과 목소리와 이름은 보내지 않습니다.
 - 서버 프로그램은 `supabase/functions/talk`, 쓸 수 있는 보호자와 하루 횟수(200번) 확인은 `supabase/migrations/ai_talk.sql`입니다. 로그인 확인은 프로그램 안에서 `ai_take()`로 하므로 `verify_jwt`를 끄고 올립니다.
-- AI 비밀 키는 Supabase의 Edge Function secrets에 `ANTHROPIC_API_KEY`라는 이름으로만 넣습니다. 이 저장소에는 넣지 않습니다. `TALK_MODEL`을 넣으면 모델을 바꿀 수 있습니다(기본 `claude-opus-5-6`).
+- AI 비밀 키는 Supabase의 Edge Function secrets에 `ANTHROPIC_API_KEY`라는 이름으로 넣습니다(`Edu`라는 이름도 읽습니다). 이 저장소에는 넣지 않습니다. `TALK_MODEL`을 넣으면 모델을 바꿀 수 있습니다(기본 `claude-opus-5-6`).
 - 로그인하지 않았거나 키가 없거나 연결이 안 되거나 기기 목소리가 나지 않으면 녹음된 이야기로 합니다.
 - 어린이가 쓰는 서비스에 대한 Anthropic의 지침: https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors
 
 ## 비밀번호와 비공개 꾸러미
 
 - 웹 주소에서는 보호자 이메일과 비밀번호로 로그인해야 놀이가 열립니다. 한 번 연 기기는 로그아웃할 때까지 열려 있습니다.
-- 아이 이름과 그림, 진짜 장소 이름, 이름이 들어간 대사와 녹음은 **이 저장소에 절대 넣지 않습니다.** 꾸러미 파일(JSON) 하나에 담아 설정 화면에서 고르면, 기기(IndexedDB)와 로그인한 계정만 여는 Supabase 저장칸 `family`에만 보관됩니다.
+- 아이 이름과 그림, 진짜 장소 이름, 이름이 들어간 대사와 녹음은 **이 저장소에 절대 넣지 않습니다.** 꾸러미 파일(JSON) 하나에 담아 설정 화면에서 고르면, 기기(IndexedDB)와 로그인한 계정만 여는 Supabase 저장칸 `family`에만 보관됩니다. 꾸러미의 `people.*.poses`에는 동작별 그림(손 흔들기, 박수, 점프, 춤, 단추 누르기)이 들어가고, 없으면 그림 한 장이 살짝 움직이기만 합니다.
 - 이름이 들어간 대사의 키는 `p_`로 시작합니다. `p_a`는 첫째 아이, `p_b`는 둘째 아이, 나머지는 티쳐입니다.

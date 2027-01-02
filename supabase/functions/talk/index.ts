@@ -31,13 +31,17 @@ const emo = (x: unknown) => typeof x === "string" && /^[\p{Extended_Pictographic
 // 마지막 안전망: 아이에게 들려주지 않을 낱말이 섞이면 통째로 버린다
 const BAD = /\b(kill\w*|die[sd]?|dead|death|blood\w*|guns?|knife|knives|weapon\w*|sex\w*|naked|drugs?|beer|wine|alcohol|cigarettes?|hate|stupid|idiot|damn|hell|shit|fuck\w*|suicide|secrets?|address|password|phone number|how old are you|your name|https?|www)\b/i;
 
+// 비밀 값의 이름은 ANTHROPIC_API_KEY가 기본이고, 보호자가 붙인 이름 Edu도 읽는다
+const key = ["ANTHROPIC_API_KEY", "Edu", "EDU", "edu"].map((n) => Deno.env.get(n)?.trim()).find(Boolean);
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+  // 키가 들어 있는지만 알려 준다. 값은 내보내지 않는다
+  if (req.method === "GET") return out({ key: !!key, form: !!key?.startsWith("sk-ant-") });
   if (req.method !== "POST") return out({ e: "method" }, 405);
   // 로그인한 보호자인지, 오늘 몫이 남았는지는 데이터베이스가 확인한다
   const auth = req.headers.get("authorization") || "", apikey = req.headers.get("apikey") || "";
   if (!auth || !apikey) return out({ e: "login" }, 401);
-  const key = Deno.env.get("ANTHROPIC_API_KEY");
   const took = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/rpc/ai_take", { method: "POST", headers: { authorization: auth, apikey, "Content-Type": "application/json" }, body: "{}" });
   if (!took.ok) return out({ e: "login" }, 401);
   const may = await took.json();

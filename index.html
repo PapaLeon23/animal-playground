@@ -79,7 +79,7 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 @media(max-width:520px){#doors .card{padding:7px 4px 9px;gap:2px;border-radius:20px}.card svg{height:30px}}
 </style>
 <main id="lock" hidden><form id="lkf"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 46V32a22 22 0 0 1 44 0v14" fill="none" stroke="#3a2348" stroke-width="10"/><rect x="16" y="44" width="68" height="48" rx="12" fill="#ffc928" stroke="#3a2348" stroke-width="6"/><circle cx="50" cy="64" r="7" fill="#3a2348"/><path d="M50 66v13" stroke="#3a2348" stroke-width="7" stroke-linecap="round"/></svg><div id="lkb"></div><p id="lkm" aria-live="polite"></p></form></main>
-<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 24판)</small></main>
+<main id="cover"><h1><span id="kn" hidden></span> 동물 친구 놀이터</h1><div id="cr"><button id="ct" aria-label="꼴레리나 티쳐"></button><span class="ckd" id="ca"></span></div><p id="cs" aria-live="polite" hidden></p><button class="big a" id="go">놀이 시작</button><button id="reg" hidden>아이 등록하기</button><small id="vo" style="text-align:center">(1월 2일 25판)</small></main>
 <main id="map" hidden><div id="mtop"><button id="mtc" aria-label="꼴레리나 티쳐에게 말 걸기"></button><p id="mtx" aria-live="polite"></p><div id="mst" role="img"></div><button class="rnd" id="mgear" aria-label="설정"></button></div><div id="mpl"></div><div id="mbt"><div id="mkd" aria-hidden="true"></div><button id="story">이야기 보기</button></div><button id="nopk" hidden>보호자님, 아이들 그림이 아직 없어요. 눌러서 꾸러미 파일을 넣어 주세요.</button></main>
 <main id="fin" hidden><div id="fcf" aria-hidden="true"></div><h1></h1><div class="eg"><div id="fg"></div><div id="ft"></div></div><button class="big a" id="fgo">지도로 가기</button></main>
 
@@ -283,8 +283,13 @@ h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.1;font-weight:400;text-
 .kid2{position:absolute;z-index:30;pointer-events:none;width:var(--kw);height:var(--kh);left:var(--kx);top:var(--ky)}.kid2 .flip{width:100%;height:100%}.kid2.fl .flip{transform:scaleX(-1)}
 .kid2 p{position:absolute;right:68%;top:-4%;margin:0;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:6px 14px;font-size:clamp(20px,2.800vw,32px);line-height:1.2;white-space:nowrap}.kid2.fl p{right:auto;left:68%}
 .kc.wv,.wv .kc,.kq1 .kc{animation:ktl 1.6s infinite ease-in-out}@keyframes ktl{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}.hr .kc,.kq2 .kc{animation:khp .8s infinite}@keyframes khp{0%,100%{transform:scale(1.02,.97);animation-timing-function:ease-out}50%{transform:translateY(-4%);animation-timing-function:ease-in}}.kq3 .kc{animation:ksw 1.2s infinite ease-in-out}@keyframes ksw{0%,50%,100%{transform:none}25%{transform:translateY(-3%) rotate(-3deg)}75%{transform:translateY(-3%) rotate(3deg)}}
+.ps{opacity:0}:is(.wv,.hr,.kq1,.kq2,.kq3,.up) .px .p0{opacity:0}.wv .px .w1,.kq1 .px .c1,:is(.hr,.kq2) .px .j,.kq3 .px .d,.up .px .p{opacity:1}
+.wv .px .w1{animation:kfa .64s infinite}.wv .px .w2{animation:kfb .64s infinite}.kq1 .px .c1{animation:kfa .5s infinite}.kq1 .px .c2{animation:kfb .5s infinite}.kq3 .px .d{animation:kfa 1.1s infinite}.kq3 .px .df{animation:kfb 1.1s infinite}
+@keyframes kfa{0%,49.9%{opacity:1}50%,100%{opacity:0}}@keyframes kfb{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+.wv .kc.px{animation:ktl 2.56s infinite ease-in-out}.kq1 .kc.px{animation:none}:is(.hr,.kq2) .kc.px{animation:kjp .9s infinite}.kq3 .kc.px{animation:kdn .55s infinite}
+@keyframes kjp{0%,100%{transform:scale(1.03,.95);animation-timing-function:ease-out}12%{transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}50%{transform:translateY(-10%);animation-timing-function:cubic-bezier(.6,0,.8,.4)}88%{transform:none}}@keyframes kdn{0%,100%{transform:scale(1.015,.98);animation-timing-function:ease-out}50%{transform:translateY(-3%);animation-timing-function:ease-in}}
 .tka .ka,.tkb .kb0{animation:kt .5s infinite ease-in-out}@keyframes kt{50%{transform:translateY(-3%) rotate(1.500deg)}}
-#tell .pcs svg{width:100%;height:100%;fill:#ffd447;color:#b87d00}#tell .pcs{display:block;width:34cqh;max-width:60cqw;animation:pop .5s}#tell .star:has(.pcs){display:flex;align-items:flex-end;justify-content:center;gap:12px;width:auto;height:auto;background:none;border:0;animation:none}.pck{height:44cqh;aspect-ratio:444/896;order:-1}.pck.sm{height:34cqh;order:1}.pck:empty{display:none}
+#tell .pcs svg{width:100%;height:100%;fill:#ffd447;color:#b87d00}#tell .pcs{display:block;width:34cqh;max-width:60cqw;animation:pop .5s}#tell .star:has(.pcs){display:flex;align-items:flex-end;justify-content:center;gap:12px;width:auto;height:auto;background:none;border:0;animation:none}.pck{height:min(44cqh,46cqw);aspect-ratio:444/896;order:-1}.pck.sm{height:min(34cqh,36cqw);order:1}.pck:empty{display:none}
 #tb.r{left:auto!important;right:70px}#tb.r::before{left:auto;right:40px}#mkd .kb{top:0;left:84%}#pkd,#mkd{cursor:pointer}
 #mtx,#tb,#tell p,#cs,#fin h1,.kb{word-break:keep-all}#cameo{position:fixed;left:max(46px,4vw);bottom:0;height:min(40vh,340px);aspect-ratio:444/896;z-index:35;pointer-events:none;animation:cu .35s ease-out}#cameo.sm{height:min(31vh,260px)}
 .kb{position:absolute;left:78%;top:-6%;margin:0;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:6px 16px;font-size:clamp(20px,2.800vw,32px);line-height:1.2;white-space:nowrap;z-index:3}
@@ -584,7 +589,7 @@ function sync(){if(!ONL||!KID.au)return Promise.resolve();if(busy){again1=true;r
 /* 비공개 꾸러미: 아이 이름과 그림은 공개 파일에 넣지 않는다. 이 기기(IndexedDB)와, 로그인한 보호자만 여는 Supabase 저장칸(family/내 계정/pack.json)에만 둔다 */
 let PACK=null,pmsg='';
 const idb=(mode,f)=>new Promise((y,n)=>{const o=indexedDB.open('animal-pack',1);o.onupgradeneeded=()=>o.result.createObjectStore('p');o.onerror=()=>n(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('p',mode),q=f(t.objectStore('p'));t.oncomplete=()=>{d.close();y(q.result)};t.onerror=t.onabort=()=>{d.close();n(t.error)}}});
-const okPack=p=>p&&p.kind==='animal-pack'&&p.people&&typeof p.people==='object'&&Object.values(p.people).every(x=>x&&typeof x.name==='string'&&x.name.length<21&&/^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(x.img))&&(!p.places||p.places.length===3&&p.places.every(x=>typeof x==='string'&&x.length<21))&&Object.entries({...p.lines,...p.voice}).every(([k,v])=>/^p_\w+$/.test(k)&&typeof v==='string')?p:null;
+const PIC=/^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/,okPack=p=>p&&p.kind==='animal-pack'&&p.people&&typeof p.people==='object'&&Object.values(p.people).every(x=>x&&typeof x.name==='string'&&x.name.length<21&&PIC.test(x.img)&&Object.entries(x.poses||{}).every(([k,v])=>/^(w1|w2|c1|c2|j|d|p)$/.test(k)&&PIC.test(v?.i)&&[...v.b,...(v.t||[])].every(Number.isFinite)&&v.b.length===4))&&(!p.places||p.places.length===3&&p.places.every(x=>typeof x==='string'&&x.length<21))&&Object.entries({...p.lines,...p.voice}).every(([k,v])=>/^p_\w+$/.test(k)&&typeof v==='string')?p:null;
 const ppath=()=>'/storage/v1/object/family/'+jwt(KID.au.at).sub+'/pack.json';
 const LN0={...LINES},usePack=p=>{PACK=p;for(const k in LINES)if(k.startsWith('p_'))LINES[k]=LN0[k];for(const k in buf)if(k.startsWith('p_'))delete buf[k];Object.assign(LINES,p?.lines||{});dressUp()};
 // 녹음이 있는 이름 대사만 골라 쓴다. 셋에 한 번쯤은 원래 대사가 나오게 비워 둔다
@@ -597,16 +602,19 @@ async function syncPack(st){ // st: 온라인 기록에 적힌 꾸러미 날짜
     else if(PACK&&KID.p>on)await upPack();else if(KID.px&&KID.p>on){await api(ppath(),{m:'DELETE'}).catch(e=>{if(e.s!==400&&e.s!==404)throw e})}
     if(pmsg.startsWith('꾸러미를 온라인'))pmsg=''}catch{pmsg='꾸러미를 온라인 저장칸과 맞추지 못했어요. 다음에 다시 해 볼게요.';return on}
   return KID.p}
-// 아이 그림은 자르지 않고 그대로 보여 준다. 동작별 그림이 오기 전까지는 몸 전체만 살짝 튀거나 기운다
-const kidSvg=(img,c)=>`<svg class="kc ${c}" viewBox="290 90 444 896" aria-hidden="true"><image href="${img}" width="1024" height="1024"/></svg>`;
-const kidc=w=>{const x=PACK?.people?.[w];return x?kidSvg(x.img,w==='a'?'ka':'kb0'):''};
+// 아이 그림은 자르지 않는다. 동작마다 따로 그린 그림(poses)을 겹쳐 두고 바꿔 보여 준다. 그 그림이 없는 꾸러미는 몸 전체만 살짝 움직인다
+// b: 원래 그림(1024×1024)에 맞춘 자리 [x, y, 너비, 높이]. 그림 글자를 매번 다시 넣지 않도록 주소로 바꿔 둔다
+const URLS=new Map(),kpic=d=>{let u=URLS.get(d);if(!u){const a=d.slice(d.indexOf(',')+1);u=URL.createObjectURL(new Blob([Uint8Array.from(atob(a),c=>c.charCodeAt(0))],{type:d.slice(5,d.indexOf(';'))}));URLS.set(d,u);const m=new Image;m.src=u;m.decode?.().catch(()=>{});kpic.keep=[...(kpic.keep||[]),m].slice(-24)}return u};
+const kidSvg=(x,c)=>{const P=x.poses,im=(k,f='')=>P?.[k]?`<image class="ps ${k}${f?'f':''}"${f} href="${kpic(P[k].i)}" x="${P[k].b[0]}" y="${P[k].b[1]}" width="${P[k].b[2]}" height="${P[k].b[3]}"/>`:'';
+  return`<svg class="kc ${c}${P?' px':''}" viewBox="290 90 444 896" aria-hidden="true"><image class="p0" href="${kpic(x.img)}" width="1024" height="1024"/>${['w1','w2','c1','c2','j','d','p'].map(k=>im(k)).join('')}${im('d',' transform="translate(1024 0) scale(-1 1)"')}</svg>`};
+const kidc=w=>{const x=PACK?.people?.[w];return x?kidSvg(x,w==='a'?'ka':'kb0'):''};
 // 기뻐하는 동작: 만세, 박수, 점프, 춤
 const joyK=()=>['hr','kq1','kq2','kq3'][bag('jk',4)];
 // 아이가 나와서 단추 b를 꾹 누른다. 꾸러미가 없으면 그냥 지나간다
 async function press(b,txt,vk){
-  const svg=kidc('a');if(!svg)return;const st=$('stage'),S=st.getBoundingClientRect(),B=b.getBoundingClientRect(),h=Math.min(S.height*.62,Math.max(B.height*3.4,230)),k=h/896,w=444*k,cx=B.x+B.width/2-S.x,cy=B.y+B.height/2-S.y;
-  // 내린 손끝의 자리(그림 좌표 705,610)를 단추 가장자리에 맞춘다. 숫자를 가리지 않는다
-  const hx=(705-290)*k,hy=(610-90)*k,fl=cx-hx<0,ed=B.width*.34*(fl?1:-1),e=H(`<div class="kid2${fl?' fl':''}"><div class="flip">${svg}</div><p>${txt}</p></div>`);
+  const svg=kidc('a'),tip=PACK?.people?.a?.poses?.p?.t||[705,610];if(!svg)return;const st=$('stage'),S=st.getBoundingClientRect(),B=b.getBoundingClientRect(),h=Math.min(S.height*.62,Math.max(B.height*3.4,230)),k=h/896,w=444*k,cx=B.x+B.width/2-S.x,cy=B.y+B.height/2-S.y;
+  // 가리키는 손끝(그 그림이 없으면 내린 손끝)의 자리를 단추 가장자리에 맞춘다. 숫자를 가리지 않는다
+  const hx=(tip[0]-290)*k,hy=(tip[1]-90)*k,fl=cx-hx<0,ed=B.width*.34*(fl?1:-1),e=H(`<div class="kid2${fl?' fl':''}"><div class="flip">${svg}</div><p>${txt}</p></div>`);
   vars(e,{kw:w+'px',kh:h+'px',kx:(fl?cx-w+hx:cx-hx)+ed+'px',ky:cy-hy+'px'});st.append(e);
   const go=(a,o)=>calm?wait(60):e.animate(a,{easing:'ease-out',fill:'forwards',...o}).finished.catch(()=>{});
   await go([{transform:`translateY(${S.height-cy+hy}px)`},{transform:'none'}],{duration:380});e.classList.add('up');await wait(320);
