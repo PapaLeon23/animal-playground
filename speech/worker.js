@@ -13,6 +13,7 @@ async function file(n) {
   try { await c?.put(u, new Response(b)) } catch {}
   return b.buffer;
 }
+const OPEN = { name: [[1619, 1024, 338], [1619, 1024, 29915, 29879], [306, 29915, 29885], [306, 626]] };
 let last = 0; const post = () => { const p = Math.min(99, Math.round(got / SIZE * 100)); if (p !== last) postMessage({ t: 'load', p: last = p }) };
 async function init() {
   P = await (await fetch(new URL('phrases.json', self.location.href))).json();
@@ -33,14 +34,17 @@ async function run(h, ids) {
 async function hear(x, opts) {
   const h = (await enc.run({ input_values: T('float32', x, [1, x.length]), attention_mask: T('int64', new BigInt64Array(x.length).fill(1n), [1, x.length]) })).last_hidden_state;
   // 자유롭게 들었을 때의 점수: 이보다 많이 낮으면 다른 말을 한 것
-  let g = 0; const ids = [1]; for (let i = 0; i < 12; i++) { const r = (await run(h, [ids]))(0, ids.length - 1); g += r.lp; ids.push(r.k); if (r.k === 2) break }
-  const all = opts.flatMap(k => P[k].map(t => [k, [1, ...t, 2]])), m = Math.max(...all.map(a => a[1].length)), best = {};
+  let g = 0; const ids = [1], gs = [0]; for (let i = 0; i < 12; i++) { const r = (await run(h, [ids]))(0, ids.length - 1); g += r.lp; gs.push(g); ids.push(r.k); if (r.k === 2) break }
+  // 이름처럼 뒤가 사람마다 다른 말(OPEN)은 앞부분만 비교한다
+  const all = opts.flatMap(k => OPEN[k] ? OPEN[k].map(t => [k, [1, ...t], 1]) : P[k].map(t => [k, [1, ...t, 2]])), m = Math.max(...all.map(a => a[1].length)), best = {}, per = {}, off = {};
   for (let i = 0; i < all.length; i += 16) {
     const q = all.slice(i, i + 16), f = await run(h, q.map(([, t]) => [...t, ...Array(m - t.length).fill(2)].slice(0, -1)));
-    q.forEach(([k, t], b) => { let s = 0; for (let j = 0; j < t.length - 1; j++) s += f(b, j).of(t[j + 1]); best[k] = Math.max(best[k] ?? -1e9, s) });
+    q.forEach(([k, t, open], b) => { let s = 0; for (let j = 0; j < t.length - 1; j++) s += f(b, j).of(t[j + 1]); const n = t.length - 1; if (s > (best[k] ?? -1e9)) { best[k] = s; per[k] = s / n; off[k] = (open ? gs[Math.min(n, gs.length - 1)] : g) - s } });
   }
-  const r = Object.entries(best).sort((a, b) => b[1] - a[1]), d = g - r[0][1], gap = r[1] ? r[0][1] - r[1][1] : 0;
-  return { k: r[0][0], sure: d < 6 || (r[1] ? d < 10 && gap > 3 : d < 8), d, gap, empty: ids.length < 3 };
+  // d: 자유롭게 들은 것과의 차이, q: 낱말 조각마다의 확신. 둘 다 좋아야 그 말을 한 것이다.
+  // 잡음이나 한국어는 d가 작아도 q가 낮다. 기준은 맞는 말 196개와 틀린 소리 476개를 넣어 보고 정했다
+  const k = Object.keys(best).sort((a, b) => best[b] - best[a])[0], d = off[k], q = per[k], empty = ids.length < 3;
+  return { k, sure: !empty && d < 6 && q > -1.3, near: !empty && d < 8 && q > -1.6, close: !empty && d < 11 && q > -2.3, d, q, empty, ids };
 }
 onmessage = async e => {
   const m = e.data;
